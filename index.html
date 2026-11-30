@@ -965,7 +965,7 @@
     // compressionMode: "dimensions" (quality-only first, scale fallback) | "size" (quality + scale stepping)
     // outputFormat: "original" | "image/jpeg" | "image/webp" | "image/png"
     // nameOrder: array of tokens from ["code", "date", "numbering"] (default: ["code", "date", "numbering"])
-    // dateFormat: "DDMMYYYY" | "YYYYMMDD" | "MMDDYYYY" | "DD-MM-YYYY" | "YYYY-MM-DD"
+    // dateFormat: "DDMMYYYY" | "YYYYMMDD" | "MMDDYYYY" | "DD-MM-YYYY" | "DD-MM-YY" | "YYYY-MM-DD"
     // separator: "_" | "-" | "." | ""
     // numberingStyle: "auto_pad" | "pad_2" | "pad_3" | "pad_4" | "raw"
     const DEFAULT_SETTINGS = Object.freeze({
@@ -1255,7 +1255,7 @@
     };
 
     const VALID_NAME_TOKENS = new Set(["code", "date", "numbering"]);
-    const VALID_DATE_FORMATS = new Set(["DDMMYYYY", "YYYYMMDD", "MMDDYYYY", "DD-MM-YYYY", "YYYY-MM-DD"]);
+    const VALID_DATE_FORMATS = new Set(["DDMMYYYY", "YYYYMMDD", "MMDDYYYY", "DD-MM-YYYY", "DD-MM-YY", "YYYY-MM-DD"]);
     const VALID_SEPARATORS = new Set(["_", "-", ".", ""]);
     const VALID_NUMBERING_STYLES = new Set(["auto_pad", "pad_2", "pad_3", "pad_4", "raw"]);
     const VALID_OUTPUT_FORMATS = new Set(["original", "image/jpeg", "image/webp", "image/png"]);
@@ -2088,6 +2088,7 @@
       const dd = ddmmyyyy.slice(0, 2);
       const mm = ddmmyyyy.slice(2, 4);
       const yyyy = ddmmyyyy.slice(4, 8);
+      const yy = yyyy.slice(-2);
       switch (dateFormat) {
         case "YYYYMMDD":
           return `${yyyy}${mm}${dd}`;
@@ -2095,6 +2096,8 @@
           return `${mm}${dd}${yyyy}`;
         case "DD-MM-YYYY":
           return `${dd}-${mm}-${yyyy}`;
+        case "DD-MM-YY":
+          return `${dd}-${mm}-${yy}`;
         case "YYYY-MM-DD":
           return `${yyyy}-${mm}-${dd}`;
         case "DDMMYYYY":
@@ -2359,6 +2362,7 @@
                   <option value="YYYYMMDD" ${appSettings.dateFormat === "YYYYMMDD" ? "selected" : ""}>YYYYMMDD</option>
                   <option value="MMDDYYYY" ${appSettings.dateFormat === "MMDDYYYY" ? "selected" : ""}>MMDDYYYY</option>
                   <option value="DD-MM-YYYY" ${appSettings.dateFormat === "DD-MM-YYYY" ? "selected" : ""}>DD-MM-YYYY</option>
+                  <option value="DD-MM-YY" ${appSettings.dateFormat === "DD-MM-YY" ? "selected" : ""}>DD-MM-YY</option>
                   <option value="YYYY-MM-DD" ${appSettings.dateFormat === "YYYY-MM-DD" ? "selected" : ""}>YYYY-MM-DD</option>
                 </select>
               </div>
