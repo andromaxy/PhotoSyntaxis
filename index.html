@@ -492,6 +492,35 @@
       border-color: var(--nlg-navy);
     }
 
+    #codeInput.code-default {
+      border-color: #000000;
+    }
+
+    #codeInput.code-default:focus {
+      outline: 1px solid #000000;
+      border-color: #000000;
+    }
+
+    #codeInput.code-error {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+    }
+
+    #codeInput.code-error:focus {
+      outline: 1px solid #dc2626;
+      border-color: #dc2626;
+    }
+
+    #codeInput.code-valid {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+    }
+
+    #codeInput.code-valid:focus {
+      outline: 1px solid #16a34a;
+      border-color: #16a34a;
+    }
+
     .preview-box {
       margin-top: 12px;
       background-color: var(--nlg-preview-bg);
@@ -925,7 +954,7 @@
       <div class="inputs-row">
         <div class="input-group input-group-code">
           <label class="code-prompt" id="codePrompt" for="codeInput">Εισαγάγετε τον κωδικό αντικειμένου (π.χ. EBE01):</label>
-          <input type="text" class="code-input" id="codeInput" autocomplete="off" />
+          <input type="text" class="code-input code-default" id="codeInput" autocomplete="off" />
         </div>
         <div class="input-group input-group-start">
           <label class="code-prompt" id="startNumPrompt" for="startNumInput" data-tooltip="start_num_tooltip">Έναρξη αρίθμησης από:</label>
@@ -1447,6 +1476,7 @@
     let nextMissingCursor = 0;
     let draggedRowId = null;
     let isBusy = false;
+    let codeValidationState = "default";
 
     const tr = (key) => TRANSLATIONS[currentLang][key];
 
@@ -1488,6 +1518,17 @@
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalCard = document.getElementById("modalCard");
     const modalBody = document.getElementById("modalBody");
+
+    function applyCodeInputState() {
+      codeInput.classList.remove("code-default", "code-error", "code-valid");
+      if (codeValidationState === "error") {
+        codeInput.classList.add("code-error");
+      } else if (codeValidationState === "valid") {
+        codeInput.classList.add("code-valid");
+      } else {
+        codeInput.classList.add("code-default");
+      }
+    }
 
     function syncStartNumberInputs() {
       startNumInput.value = String(appSettings.startNumber);
@@ -3508,7 +3549,15 @@
       refreshFileList();
     });
 
-    codeInput.addEventListener("input", updatePreview);
+    codeInput.addEventListener("input", () => {
+      if (codeInput.value.trim()) {
+        codeValidationState = "valid";
+      } else if (codeValidationState === "valid") {
+        codeValidationState = "default";
+      }
+      applyCodeInputState();
+      updatePreview();
+    });
 
     startNumInput.addEventListener("input", () => {
       const rawVal = startNumInput.value.trim();
@@ -3617,12 +3666,18 @@
 
       const userCode = codeInput.value.trim();
 
-      if (selectedItems.length === 0) {
-        await showAlertModal(tr("err_no_img_title"), tr("err_no_img_msg"));
+      if (!userCode) {
+        codeValidationState = "error";
+        applyCodeInputState();
+        codeInput.focus();
         return;
       }
-      if (!userCode) {
-        await showAlertModal(tr("err_no_code_title"), tr("err_no_code_msg"));
+
+      codeValidationState = "valid";
+      applyCodeInputState();
+
+      if (selectedItems.length === 0) {
+        await showAlertModal(tr("err_no_img_title"), tr("err_no_img_msg"));
         return;
       }
 
@@ -3795,6 +3850,7 @@
       applyLanguage();
     });
 
+    applyCodeInputState();
     applyLanguage();
   </script>
 </body>
