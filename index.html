@@ -1,0 +1,3669 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoSyntaxis</title>
+  <!-- Offline-first local open-source fonts (./fonts/) with Google Fonts fallback when online -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&family=Roboto+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Favicon link pointing to the inline SVG logo defined below -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' %3E%3C!-- Midnight Navy & Warm Stone Badge --%3E%3Crect x='2' y='2' width='60' height='60' rx='4' fill='%23171D2D' stroke='%23B4975A' stroke-width='2'/%3E%3C!-- Viewfinder Corners --%3E%3Cpath d='M14 21V14H21' fill='none' stroke='%23C7A96B' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M43 14H50V21' fill='none' stroke='%23C7A96B' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M14 43V50H21' fill='none' stroke='%23C7A96B' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M50 43V50H43' fill='none' stroke='%23C7A96B' stroke-width='2.4' stroke-linecap='round'/%3E%3C!-- Archival Folio Page --%3E%3Cpath d='M22 19H36L42 25V45H22V19Z' fill='%23FFFFFF' fill-opacity='0.96'/%3E%3Cpath d='M36 19V25H42' fill='%23E4E7EC'/%3E%3C!-- Classification Lines --%3E%3Cline x1='26' y1='30' x2='38' y2='30' stroke='%23171D2D' stroke-width='2.2' stroke-linecap='round'/%3E%3Cline x1='26' y1='35' x2='35' y2='35' stroke='%23171D2D' stroke-width='2.2' stroke-linecap='round'/%3E%3Cline x1='26' y1='40' x2='32' y2='40' stroke='%23B4975A' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    /* Local self-hosted open-source fonts for offline operation */
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("./fonts/IBMPlexSans-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("./fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "IBM Plex Serif";
+      src: url("./fonts/IBMPlexSerif-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "IBM Plex Serif";
+      src: url("./fonts/IBMPlexSerif-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Roboto Mono";
+      src: url("./fonts/RobotoMono-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Roboto Mono";
+      src: url("./fonts/RobotoMono-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --nlg-navy: rgb(23, 29, 45);
+      --nlg-navy-hover: rgb(35, 44, 68);
+      --nlg-ink: rgb(33, 37, 41);
+      --nlg-muted: rgb(100, 108, 118);
+      --nlg-bg: rgb(255, 255, 255);
+      --nlg-surface: rgb(248, 249, 251);
+      --nlg-preview-bg: rgb(241, 243, 246);
+      --nlg-btn-muted: rgb(238, 240, 244);
+      --nlg-btn-muted-hover: rgb(225, 229, 235);
+      --nlg-select-bg: rgb(226, 232, 240);
+      --nlg-border: rgb(214, 218, 224);
+      --nlg-accent: rgb(180, 151, 90);
+      --warn-bg: rgb(255, 248, 230);
+      --warn-border: rgb(212, 154, 36);
+      --warn-text: rgb(128, 82, 0);
+
+      --font-sans: "IBM Plex Sans", Arial, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: "Roboto Mono", Consolas, "Courier New", monospace;
+      --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--nlg-bg);
+      color: var(--nlg-ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Accent Rule */
+    header {
+      background-color: var(--nlg-bg);
+      color: var(--nlg-ink);
+      border-bottom: 1px solid var(--nlg-border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .header-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+      color: var(--nlg-ink);
+    }
+
+    .header-tagline {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--nlg-muted);
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gold-rule {
+      height: 2px;
+      background-color: var(--nlg-navy);
+      width: 100%;
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 20px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background-color: var(--nlg-bg);
+      border: 1px solid var(--nlg-border);
+      padding: 18px 22px;
+      width: 100%;
+    }
+
+    .card-files {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 400;
+      color: var(--nlg-ink);
+      letter-spacing: 0.3px;
+      cursor: help;
+    }
+
+    .count-badge {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--nlg-muted);
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 10px;
+    }
+
+    .btn-secondary.active-filter {
+      background-color: var(--nlg-navy);
+      color: rgb(255, 255, 255);
+      border-color: var(--nlg-navy);
+    }
+
+    .hover-hint {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--nlg-muted);
+    }
+
+    button {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 400;
+      border: none;
+      cursor: pointer;
+      padding: 7px 15px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--nlg-navy);
+      color: rgb(255, 255, 255);
+      font-weight: 400;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--nlg-navy-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--nlg-btn-muted);
+      color: var(--nlg-ink);
+      border: 1px solid var(--nlg-border);
+      font-weight: 400;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--nlg-btn-muted-hover);
+    }
+
+    .btn-lang {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background-color: var(--nlg-navy);
+      color: rgb(255, 255, 255);
+      font-weight: 400;
+      padding: 6px 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-lang:hover:not(:disabled) {
+      background-color: var(--nlg-navy-hover);
+    }
+
+    .btn-settings {
+      background-color: var(--nlg-btn-muted);
+      color: var(--nlg-ink);
+      border: 1px solid var(--nlg-border);
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .btn-settings:hover:not(:disabled) {
+      background-color: var(--nlg-btn-muted-hover);
+    }
+
+    /* File Listbox + Drag & Drop + Reorder */
+    .listbox-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      height: 100%;
+      background-color: var(--nlg-surface);
+      border: 1px solid var(--nlg-border);
+      overflow-y: auto;
+      min-height: 170px;
+      padding: 4px 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .listbox-wrap.drag-over {
+      border: 1px dashed var(--nlg-navy);
+      background-color: var(--nlg-select-bg);
+    }
+
+    .empty-drop-hint {
+      height: 100%;
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--nlg-muted);
+      pointer-events: none;
+    }
+
+    .file-item {
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      color: var(--nlg-ink);
+      cursor: grab;
+      user-select: none;
+      display: grid;
+      grid-template-columns: 20px minmax(130px, 1fr) auto auto minmax(150px, 1.1fr);
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgb(235, 238, 242);
+    }
+
+    .file-item:active {
+      cursor: grabbing;
+    }
+
+    .file-item:hover {
+      background-color: var(--nlg-preview-bg);
+    }
+
+    .file-item.selected {
+      background-color: var(--nlg-select-bg);
+      color: var(--nlg-navy);
+    }
+
+    .file-item.missing-date {
+      background-color: var(--warn-bg);
+      border-left: 3px solid var(--warn-border);
+    }
+
+    .file-item.selected.missing-date {
+      background-color: rgb(247, 232, 198);
+    }
+
+    .file-item.reorder-target-top {
+      box-shadow: inset 0 2px 0 var(--nlg-navy);
+    }
+
+    .file-item.reorder-target-bottom {
+      box-shadow: inset 0 -2px 0 var(--nlg-navy);
+    }
+
+    .drag-grip {
+      color: var(--nlg-muted);
+      font-size: 0.85rem;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .file-orig-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .size-badge {
+      font-size: 0.76rem;
+      padding: 2px 7px;
+      border-radius: 2px;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      background: var(--nlg-btn-muted);
+      color: var(--nlg-muted);
+    }
+
+    .size-badge.oversize {
+      background: rgb(253, 231, 184);
+      color: var(--warn-text);
+    }
+
+    .size-badge.compressed {
+      background: rgb(224, 242, 233);
+      color: rgb(20, 92, 56);
+    }
+
+    .date-badge {
+      font-size: 0.76rem;
+      padding: 2px 7px;
+      border-radius: 2px;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .date-badge:hover {
+      border-color: var(--nlg-navy);
+    }
+
+    .date-badge.has-date {
+      background: var(--nlg-select-bg);
+      color: var(--nlg-navy);
+    }
+
+    .date-badge.no-date {
+      background: rgb(253, 231, 184);
+      color: var(--warn-text);
+      font-family: var(--font-sans);
+    }
+
+    .file-out-preview {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--nlg-navy);
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-out-preview.collision {
+      color: var(--warn-text);
+      font-weight: 600;
+    }
+
+    /* Section 02 */
+    .code-prompt {
+      margin: 6px 0 8px;
+      font-size: 0.88rem;
+      color: var(--nlg-muted);
+    }
+
+    .code-input {
+      width: 100%;
+      max-width: 380px;
+      padding: 7px 10px;
+      font-size: 0.96rem;
+      font-family: var(--font-mono);
+      border: 1px solid var(--nlg-border);
+      color: var(--nlg-ink);
+      background: var(--nlg-bg);
+    }
+
+    .code-input:focus {
+      outline: 1px solid var(--nlg-navy);
+      border-color: var(--nlg-navy);
+    }
+
+    .preview-box {
+      margin-top: 12px;
+      background-color: var(--nlg-preview-bg);
+      border-left: 2px solid var(--nlg-navy);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--nlg-muted);
+    }
+
+    .preview-value {
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      color: var(--nlg-ink);
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-wrap.active {
+      display: flex;
+    }
+
+    .progress-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--nlg-ink);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--nlg-btn-muted);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--nlg-navy);
+      transition: width 0.15s ease;
+    }
+
+    .action-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      flex-shrink: 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.2;
+      color: var(--nlg-muted);
+      border-top: 1px solid var(--nlg-border);
+      padding: 8px 28px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hover Thumbnail Tooltip */
+    .hover-preview {
+      position: fixed;
+      z-index: 900;
+      pointer-events: none;
+      background: var(--nlg-bg);
+      border: 1px solid var(--nlg-navy);
+      padding: 6px;
+      box-shadow: 0 6px 18px rgba(23, 29, 45, 0.14);
+      display: none;
+      max-width: 248px;
+    }
+
+    .hover-preview img {
+      display: block;
+      max-width: 232px;
+      max-height: 220px;
+      object-fit: contain;
+    }
+
+    .hover-preview-placeholder {
+      width: 180px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      background: var(--nlg-preview-bg);
+      color: var(--nlg-muted);
+      font-size: 0.78rem;
+    }
+
+    .hover-preview-caption {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--nlg-muted);
+      word-break: break-all;
+      text-align: center;
+    }
+
+    .hover-preview-meta {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px solid var(--nlg-border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--nlg-ink);
+      line-height: 1.35;
+      text-align: left;
+    }
+
+    /* Custom Tooltip */
+    .ui-tooltip {
+      position: fixed;
+      z-index: 950;
+      pointer-events: none;
+      background: var(--nlg-navy);
+      color: rgb(255, 255, 255);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 6px 9px;
+      max-width: 340px;
+      line-height: 1.35;
+      display: none;
+      box-shadow: 0 3px 10px rgba(23, 29, 45, 0.2);
+    }
+
+    /* Modal Backdrop & Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 29, 45, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--nlg-bg);
+      border: 1px solid var(--nlg-border);
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 12px 32px rgba(23, 29, 45, 0.2);
+      overflow: hidden;
+    }
+
+    .modal-card.modal-card-wide {
+      max-width: 872px;
+    }
+
+    .modal-top-bar {
+      height: 4px;
+      background: var(--nlg-navy);
+    }
+
+    .modal-body {
+      padding: 18px 24px 22px;
+    }
+
+    .modal-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--nlg-ink);
+    }
+
+    /* Settings Tabs */
+    .settings-tabs {
+      display: flex;
+      gap: 4px;
+      margin-top: 12px;
+      border-bottom: 1px solid var(--nlg-border);
+    }
+
+    .settings-tab-btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 7px 14px;
+      background: var(--nlg-surface);
+      color: var(--nlg-muted);
+      border: 1px solid transparent;
+      border-bottom: none;
+      margin-bottom: -1px;
+    }
+
+    .settings-tab-btn:hover:not(:disabled) {
+      color: var(--nlg-ink);
+      background: var(--nlg-preview-bg);
+    }
+
+    .settings-tab-btn.active {
+      background: var(--nlg-bg);
+      color: var(--nlg-navy);
+      font-weight: 600;
+      border-color: var(--nlg-border);
+      border-top: 2px solid var(--nlg-navy);
+      border-bottom-color: var(--nlg-bg);
+    }
+
+    .settings-tab-panel {
+      display: none;
+      padding-top: 4px;
+    }
+
+    .settings-tab-panel.active {
+      display: block;
+    }
+
+    .modal-file {
+      margin: 4px 0 12px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--nlg-muted);
+      word-break: break-word;
+    }
+
+    .modal-prompt {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--nlg-ink);
+      margin-bottom: 6px;
+    }
+
+    .modal-input {
+      width: 240px;
+      max-width: 100%;
+      padding: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      border: 1px solid var(--nlg-border);
+      color: var(--nlg-ink);
+      margin-bottom: 10px;
+    }
+
+    .modal-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .modal-msg {
+      margin: 8px 0 18px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .modal-actions-spread {
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .settings-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--nlg-border);
+    }
+
+    .settings-section:first-of-type {
+      margin-top: 12px;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .settings-section-title {
+      margin: 0 0 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--nlg-muted);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .settings-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 540px) {
+      .settings-grid,
+      .settings-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .settings-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .settings-field label {
+      font-size: 0.82rem;
+      color: var(--nlg-ink);
+    }
+
+    .settings-field input,
+    .settings-field select {
+      width: 100%;
+      padding: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      border: 1px solid var(--nlg-border);
+      color: var(--nlg-ink);
+      background: var(--nlg-bg);
+    }
+
+    .adv-preview-strip {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--nlg-preview-bg);
+      border-left: 2px solid var(--nlg-navy);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--nlg-ink);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-brand">
+      <!-- Inline SVG Logo for PhotoSyntaxis -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="PhotoSyntaxis Logo">
+        <rect x="2" y="2" width="60" height="60" rx="4" fill="#171D2D" stroke="#B4975A" stroke-width="2"/>
+        <path d="M14 21V14H21" fill="none" stroke="#C7A96B" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M43 14H50V21" fill="none" stroke="#C7A96B" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M14 43V50H21" fill="none" stroke="#C7A96B" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M50 43V50H43" fill="none" stroke="#C7A96B" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M22 19H36L42 25V45H22V19Z" fill="#FFFFFF" fill-opacity="0.96"/>
+        <path d="M36 19V25H42" fill="#E4E7EC"/>
+        <line x1="26" y1="30" x2="38" y2="30" stroke="#171D2D" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="26" y1="35" x2="35" y2="35" stroke="#171D2D" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="26" y1="40" x2="32" y2="40" stroke="#B4975A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text-group">
+        <h1 class="header-title" id="headerTitle">PhotoSyntaxis</h1>
+        <p class="header-tagline" id="headerTagline">Αυτόματη Μετονομασία Εικόνων</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <button type="button" class="btn-settings" id="settingsBtn" data-tooltip="settings_tooltip" aria-label="Ρυθμίσεις / Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <button type="button" class="btn-lang" id="langBtn" data-tooltip="lang_tooltip">English</button>
+    </div>
+  </header>
+  <div class="gold-rule"></div>
+
+  <main class="container">
+    <!-- Section 01 -->
+    <section class="card card-files">
+      <div class="top-row">
+        <h2 class="section-title" id="sec1Title">01.  ΕΠΙΛΟΓΗ ΕΙΚΟΝΩΝ</h2>
+        <span class="count-badge" id="countBadge">Δεν έχουν επιλεγεί αρχεία</span>
+      </div>
+
+      <div class="btn-row">
+        <input
+          type="file"
+          id="fileInput"
+          multiple
+          accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.tif,.tiff,.heic,.heif,.avif,.svg,.ico,.jfif,.raw,.cr2,.cr3,.nef,.arw,.dng,.orf,.sr2,.pef,.raf"
+          hidden
+        />
+        <button type="button" class="btn-primary" id="selectBtn" data-tooltip="select_tooltip">Επιλογή Εικόνων...</button>
+        <button type="button" class="btn-secondary" id="removeBtn" data-tooltip="remove_tooltip">Αφαίρεση Επιλεγμένων</button>
+        <button type="button" class="btn-secondary" id="clearBtn" data-tooltip="clear_tooltip">Εκκαθάριση Όλων</button>
+        <button type="button" class="btn-secondary" id="sortChronoBtn" data-tooltip="sort_chrono_tooltip" style="display:none;">Χρονολογική Ταξινόμηση</button>
+        <button type="button" class="btn-secondary" id="filterMissingBtn" data-tooltip="filter_missing_tooltip" style="display:none;">Φίλτρο Χωρίς Ημερομηνία</button>
+        <button type="button" class="btn-secondary" id="nextMissingBtn" data-tooltip="next_missing_tooltip" style="display:none;">Επόμενη Χωρίς Ημερομηνία</button>
+        <span class="hover-hint" id="hoverHint">Δείκτης για προεπισκόπηση · Σύρετε τις γραμμές για αλλαγή σειράς των εικόνων</span>
+      </div>
+
+      <div class="listbox-wrap" id="fileListbox" tabindex="0" role="listbox" aria-multiselectable="true"></div>
+    </section>
+
+    <!-- Section 02 -->
+    <section class="card">
+      <h2 class="section-title" id="sec2Title" data-tooltip="sec2_tooltip">02.  ΚΩΔΙΚΟΣ ΤΑΞΙΝΟΜΗΣΗΣ &amp; ΜΟΡΦΗ</h2>
+      <p class="code-prompt" id="codePrompt">Εισαγάγετε τον κωδικό αντικειμένου (π.χ. EBE01):</p>
+      <input type="text" class="code-input" id="codeInput" autocomplete="off" />
+
+      <div class="preview-box">
+        <span class="preview-label" id="previewLabel">Προεπισκόπηση Μορφής Εξόδου:</span>
+        <span class="preview-value" id="previewValue">CODE_27112026_01.jpg</span>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap" aria-live="polite">
+        <span class="progress-label" id="progressLabel"></span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="renameBtn" data-tooltip="rename_tooltip">Μετονομασία Επιλεγμένων Εικόνων  →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><span id="copyrightText">PhotoSyntaxis · Andromachi Georgiou © 2026 · MIT License</span></footer>
+
+  <!-- Hover Thumbnail Popup -->
+  <div class="hover-preview" id="hoverPreview">
+    <img id="hoverPreviewImg" alt="" />
+    <div class="hover-preview-placeholder" id="hoverPreviewPlaceholder" style="display:none;"></div>
+    <div class="hover-preview-caption" id="hoverPreviewCaption"></div>
+    <div class="hover-preview-meta" id="hoverPreviewMeta" style="display:none;"></div>
+  </div>
+
+  <!-- Tooltip Popup -->
+  <div class="ui-tooltip" id="uiTooltip"></div>
+
+  <!-- Modal for Settings, Missing Date, or Alert -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-top-bar"></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Offline-safe JSZip loader -->
+  <script>
+    (function loadOfflineSafeJsZip() {
+      const localScript = document.createElement("script");
+      localScript.src = "./jszip.min.js";
+      localScript.async = false;
+      localScript.onerror = () => {
+        const cdnScript = document.createElement("script");
+        cdnScript.src = "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
+        cdnScript.async = true;
+        document.head.appendChild(cdnScript);
+      };
+      document.head.appendChild(localScript);
+    })();
+  </script>
+
+  <script>
+    const LANG_STORAGE_KEY = "photo_syntaxis_lang_v1";
+    const SETTINGS_STORAGE_KEY = "photo_syntaxis_settings_v1";
+
+    // compressionMode: "dimensions" (quality-only first, scale fallback) | "size" (quality + scale stepping)
+    // outputFormat: "original" | "image/jpeg" | "image/webp" | "image/png"
+    // nameOrder: array of tokens from ["code", "date", "numbering"] (default: ["code", "date", "numbering"])
+    // dateFormat: "DDMMYYYY" | "YYYYMMDD" | "MMDDYYYY" | "DD-MM-YYYY" | "YYYY-MM-DD"
+    // separator: "_" | "-" | "." | ""
+    // numberingStyle: "auto_pad" | "pad_2" | "pad_3" | "pad_4" | "raw"
+    const DEFAULT_SETTINGS = Object.freeze({
+      compressEnabled: true,
+      maxSizeMb: 3.9,
+      compressionMode: "dimensions",
+      outputFormat: "original",
+      zipNamePattern: "{code}_renamed_images.zip",
+      autoSortChrono: true,
+      startNumber: 1,
+      minPadWidth: 2,
+      bundleZip: true,
+      showHoverPreview: true,
+      nameOrder: ["code", "date", "numbering"],
+      dateFormat: "DDMMYYYY",
+      separator: "_",
+      numberingStyle: "auto_pad",
+    });
+
+    const SUPPORTED_IMAGE_EXTENSIONS = new Set([
+      ".jpg", ".jpeg", ".jpe", ".jfif", ".pjpeg", ".pjp",
+      ".png", ".apng",
+      ".webp",
+      ".gif",
+      ".bmp", ".dib",
+      ".tif", ".tiff",
+      ".heic", ".heif",
+      ".avif",
+      ".svg", ".svgz",
+      ".ico", ".cur",
+      ".raw", ".cr2", ".cr3", ".crw", ".nef", ".nrw",
+      ".arw", ".srf", ".sr2", ".dng", ".orf", ".pef",
+      ".raf", ".rw2", ".erf", ".kdc", ".dcr", ".mrw",
+      ".jp2", ".j2k", ".jpf", ".jpx", ".jpm",
+      ".dds", ".tga", ".icb", ".vda", ".vst", ".pcx", ".wbmp", ".xbm", ".xpm"
+    ]);
+
+    const TRANSLATIONS = {
+      en: {
+        window_title: "PhotoSyntaxis",
+        header_title: "PhotoSyntaxis",
+        header_tagline: "Automated Image Labeling",
+        lang_btn: "Ελληνικά",
+        lang_tooltip: "Switch interface language to Greek",
+        settings_tooltip: "Open settings menu",
+        settings_heading: "Settings",
+        settings_tab_general: "General",
+        settings_tab_advanced: "Advanced (Name Format)",
+        settings_sec_compression: "Image Compression & Output Format",
+        settings_compress_label: "Compress images exceeding size limit (selected by default)",
+        settings_max_mb_label: "Max size (MB)",
+        settings_comp_mode_label: "Compression priority",
+        settings_comp_mode_size: "Stay under MB limit (quality + scale)",
+        settings_comp_mode_dims: "Preserve dimensions (quality-only first)",
+        settings_output_format_label: "Target output format",
+        settings_out_fmt_original: "Keep Original",
+        settings_out_fmt_jpeg: "JPEG (.jpg)",
+        settings_out_fmt_webp: "WebP (.webp)",
+        settings_out_fmt_png: "PNG (.png)",
+        settings_sec_workflow: "Ordering & Numbering",
+        settings_auto_sort_label: "Automatically sort newly added images chronologically",
+        settings_start_num_label: "Start numbering at",
+        settings_pad_width_label: "Min digits",
+        settings_sec_export: "Export & Interface",
+        settings_bundle_zip_label: "Bundle multiple files into a ZIP archive when available",
+        settings_zip_pattern_label: "ZIP filename pattern ({code}, {date}, {count})",
+        settings_hover_preview_label: "Show thumbnail preview on hover",
+        settings_sec_name_order: "Name Element Order",
+        settings_slot_1: "1st element",
+        settings_slot_2: "2nd element",
+        settings_slot_3: "3rd element",
+        settings_elem_code: "Code",
+        settings_elem_date: "Date taken",
+        settings_elem_numbering: "Numbering",
+        settings_sec_name_parts: "Format of Each Element & Separator",
+        settings_separator_label: "Separator between elements",
+        settings_sep_underscore: "Underscore (_)",
+        settings_sep_hyphen: "Hyphen (-)",
+        settings_sep_dot: "Dot (.)",
+        settings_sep_none: "None (joined)",
+        settings_date_format_label: "Date taken format",
+        settings_numbering_style_label: "Numbering format",
+        settings_num_auto: "Min digits (from General)",
+        settings_num_2: "2 digits (01, 02...)",
+        settings_num_3: "3 digits (001, 002...)",
+        settings_num_4: "4 digits (0001, 0002...)",
+        settings_num_raw: "No leading zeros (1, 2...)",
+        settings_adv_preview_label: "Live filename preview:",
+        settings_reset_btn: "Reset Defaults",
+        settings_save_btn: "Save Settings",
+        sec1: "01.  SELECT IMAGES",
+        zero_files: "0 files selected",
+        file_singular: "file",
+        file_plural: "files",
+        folder_label: "Folder",
+        folders_label: "folders",
+        select_btn: "Select Images...",
+        select_tooltip: "Choose one or more image files to add to the list",
+        remove_btn: "Remove Selected",
+        remove_tooltip: "Remove currently highlighted images from the list",
+        clear_btn: "Clear All",
+        clear_tooltip: "Remove all images from the selection list",
+        sort_chrono_btn: "Sort Chronologically",
+        sort_chrono_tooltip: "Reset manual order and sort files chronologically by date",
+        filter_missing_btn: "Missing Date Only ({count})",
+        filter_missing_tooltip: "Toggle filtering to show only images missing a date",
+        next_missing_btn: "Next Missing Date ({count})",
+        next_missing_tooltip: "Jump to and select the next image missing a date",
+        hover_hint: "Hover to preview · Drag or Alt+↑/↓ to reorder · Ctrl+A all",
+        hover_hint_compress: " · Auto-compress >{maxMb} MB",
+        hover_hint_no_compress: " · Compression off",
+        drop_hint: "Drag and drop image files here, or click \"Select Images...\"",
+        no_preview_msg: "Preview unavailable for this format in browser",
+        meta_dims_label: "Dimensions",
+        meta_dims_na: "N/A",
+        meta_date_source_label: "Date source",
+        meta_src_exif_orig: "EXIF DateTimeOriginal",
+        meta_src_exif_dt: "EXIF DateTime",
+        meta_src_manual: "Manual entry",
+        meta_src_none: "Missing",
+        missing_date_badge: "Missing date",
+        edit_date_badge_tooltip: "Click to edit or set DDMMYYYY date",
+        duplicate_name_tooltip: "Duplicate filename detected — disambiguated automatically on export",
+        sec2: "02.  CLASSIFICATION CODE & FORMAT",
+        sec2_tooltip:
+          "Prefix code is a placeholder until you type one; files are sorted chronologically by DATE TAKEN EXIF metadata (or manual order when reordered) using the configured name layout",
+        code_prompt: "Enter the collection or task prefix code (e.g. EBE01):",
+        preview_label: "Output Pattern Preview:",
+        copyright: "PhotoSyntaxis · Andromachi Georgiou © 2026 · MIT License",
+        rename_btn: "Rename Selected Images  →",
+        rename_tooltip: "Process and rename selected images using DATE TAKEN EXIF metadata (or manual order) and the code",
+        progress_preparing: "Preparing files, preserving metadata & checking size... ({done}/{total})",
+        progress_zipping: "Building ZIP archive... ({percent}%)",
+        progress_downloading: "Starting download...",
+        missing_date_title: "Missing DATE TAKEN EXIF metadata",
+        missing_date_heading: "Missing 'Date Taken' Metadata",
+        edit_date_heading: "Edit 'Date Taken' Metadata",
+        bulk_date_heading: "Bulk Edit 'Date Taken' ({count} selected)",
+        bulk_date_files_summary: "{count} selected images",
+        file_prefix: "File",
+        enter_date_prompt: "Enter date (DDMMYYYY, e.g. 27112026):",
+        apply_all: "Apply this date to all remaining undated images",
+        cancel_btn: "Cancel",
+        cancel_tooltip: "Cancel entering a manual date",
+        confirm_btn: "Confirm Date",
+        confirm_tooltip: "Confirm and use the entered date",
+        ok_btn: "OK",
+        err_format_title: "Invalid Format",
+        err_format_msg: "Please enter exactly 8 digits in DDMMYYYY format (e.g., 27112026).",
+        err_date_title: "Invalid Date",
+        err_date_msg: "That is not a valid calendar date. Use DDMMYYYY (e.g., 27112026).",
+        err_settings_title: "Invalid Settings",
+        err_settings_msg: "Check your numeric values: Max size must be between 0.1 and 100 MB, start number >= 0, and digits between 1 and 8.",
+        err_no_img_title: "No Images",
+        err_no_img_msg: "Please select at least one image first.",
+        err_no_code_title: "Missing Code",
+        err_no_code_msg: "Please enter a classification code.",
+        cancelled_title: "Cancelled",
+        cancelled_msg: "Renaming cancelled by user.",
+        done_title: "Renaming Complete",
+        done_msg: "Successfully processed {total} {word}.\n\nFirst file: {example_name}",
+      },
+      el: {
+        window_title: "PhotoSyntaxis",
+        header_title: "PhotoSyntaxis",
+        header_tagline: "Αυτόματη Μετονομασία Εικόνων",
+        lang_btn: "English",
+        lang_tooltip: "Αλλαγή γλώσσας διεπαφής στα Αγγλικά",
+        settings_tooltip: "Άνοιγμα μενού ρυθμίσεων",
+        settings_heading: "Ρυθμίσεις",
+        settings_tab_general: "Γενικά",
+        settings_tab_advanced: "Προηγμένα (Μορφή Ονόματος)",
+        settings_sec_compression: "Συμπίεση Εικόνων & Μορφή Εξόδου",
+        settings_compress_label: "Συμπίεση εικόνων που υπερβαίνουν το όριο μεγέθους (επιλεγμένο από προεπιλογή)",
+        settings_max_mb_label: "Μέγιστο μέγεθος (MB)",
+        settings_comp_mode_label: "Προτεραιότητα συμπίεσης",
+        settings_comp_mode_size: "Όριο MB (ποιότητα + κλιμάκωση)",
+        settings_comp_mode_dims: "Διατήρηση διαστάσεων (ποιότητα πρώτα)",
+        settings_output_format_label: "Μορφή εξόδου",
+        settings_out_fmt_original: "Διατήρηση Αρχικής",
+        settings_out_fmt_jpeg: "JPEG (.jpg)",
+        settings_out_fmt_webp: "WebP (.webp)",
+        settings_out_fmt_png: "PNG (.png)",
+        settings_sec_workflow: "Ταξινόμηση & Αρίθμηση",
+        settings_auto_sort_label: "Αυτόματη χρονολογική ταξινόμηση νέων εικόνων κατά την προσθήκη",
+        settings_start_num_label: "Έναρξη αρίθμησης από",
+        settings_pad_width_label: "Ελάχιστα ψηφία",
+        settings_sec_export: "Εξαγωγή & Διεπαφή",
+        settings_bundle_zip_label: "Ομαδοποίηση πολλαπλών αρχείων σε ZIP όταν διατίθεται",
+        settings_zip_pattern_label: "Πρότυπο ονόματος ZIP ({code}, {date}, {count})",
+        settings_hover_preview_label: "Εμφάνιση προεπισκόπησης με δείκτη",
+        settings_sec_name_order: "Σειρά Στοιχείων Ονόματος",
+        settings_slot_1: "1ο στοιχείο",
+        settings_slot_2: "2ο στοιχείο",
+        settings_slot_3: "3ο στοιχείο",
+        settings_elem_code: "Κωδικός (code)",
+        settings_elem_date: "Ημερομηνία λήψης (date taken)",
+        settings_elem_numbering: "Αρίθμηση (numbering)",
+        settings_sec_name_parts: "Μορφή Κάθε Στοιχείου & Διαχωριστικό",
+        settings_separator_label: "Διαχωριστικό στοιχείων",
+        settings_sep_underscore: "Κάτω παύλα (_)",
+        settings_sep_hyphen: "Ενωτικό (-)",
+        settings_sep_dot: "Τελεία (.)",
+        settings_sep_none: "Χωρίς διαχωριστικό",
+        settings_date_format_label: "Μορφή ημερομηνίας λήψης",
+        settings_numbering_style_label: "Μορφή αρίθμησης",
+        settings_num_auto: "Ελάχιστα ψηφία (από Γενικά)",
+        settings_num_2: "2 ψηφία (01, 02...)",
+        settings_num_3: "3 ψηφία (001, 002...)",
+        settings_num_4: "4 ψηφία (0001, 0002...)",
+        settings_num_raw: "Χωρίς μηδενικά (1, 2...)",
+        settings_adv_preview_label: "Ζωντανή προεπισκόπηση ονόματος:",
+        settings_reset_btn: "Επαναφορά Προεπιλογών",
+        settings_save_btn: "Αποθήκευση Ρυθμίσεων",
+        sec1: "01.  ΕΠΙΛΟΓΗ ΕΙΚΟΝΩΝ",
+        zero_files: "Δεν έχουν επιλεγεί αρχεία",
+        file_singular: "αρχείο",
+        file_plural: "αρχεία",
+        folder_label: "Φάκελος",
+        folders_label: "φάκελοι",
+        select_btn: "Επιλογή Εικόνων...",
+        select_tooltip: "Επιλέξτε μία ή περισσότερες εικόνες για προσθήκη στη λίστα",
+        remove_btn: "Αφαίρεση Επιλεγμένων",
+        remove_tooltip: "Αφαίρεση των επιλεγμένων εικόνων από τη λίστα",
+        clear_btn: "Εκκαθάριση Όλων",
+        clear_tooltip: "Αφαίρεση όλων των εικόνων από τη λίστα επιλογής",
+        sort_chrono_btn: "Χρονολογική Ταξινόμηση",
+        sort_chrono_tooltip: "Επαναφορά σε χρονολογική σειρά βάσει ημερομηνίας",
+        filter_missing_btn: "Μόνο Χωρίς Ημερομηνία ({count})",
+        filter_missing_tooltip: "Εναλλαγή φίλτρου για εμφάνιση μόνο εικόνων χωρίς ημερομηνία",
+        next_missing_btn: "Επόμενη Χωρίς Ημερομηνία ({count})",
+        next_missing_tooltip: "Μετάβαση και επιλογή της επόμενης εικόνας χωρίς ημερομηνία",
+        hover_hint: "Δείκτης για προεπισκόπηση · Σύρετε ή Alt+↑/↓ για σειρά · Ctrl+A όλα",
+        hover_hint_compress: " · Συμπίεση >{maxMb} MB",
+        hover_hint_no_compress: " · Χωρίς συμπίεση",
+        drop_hint: "Σύρετε και αποθέστε εικόνες εδώ ή πατήστε «Επιλογή Εικόνων...»",
+        no_preview_msg: "Δεν διατίθεται προεπισκόπηση για αυτή τη μορφή στον περιηγητή",
+        meta_dims_label: "Διαστάσεις",
+        meta_dims_na: "Μ/Δ",
+        meta_date_source_label: "Πηγή ημ/νίας",
+        meta_src_exif_orig: "EXIF DateTimeOriginal",
+        meta_src_exif_dt: "EXIF DateTime",
+        meta_src_manual: "Χειροκίνητη καταχώριση",
+        meta_src_none: "Λείπει",
+        missing_date_badge: "Λείπει ημερομηνία",
+        edit_date_badge_tooltip: "Κλικ για επεξεργασία ή ορισμό ημερομηνίας ΗΗΜΜΕΕΕΕ",
+        duplicate_name_tooltip: "Εντοπίστηκε διπλότυπο όνομα — θα διακριτοποιηθεί αυτόματα κατά την εξαγωγή",
+        sec2: "02.  ΚΩΔΙΚΟΣ ΤΑΞΙΝΟΜΗΣΗΣ & ΜΟΡΦΗ",
+        sec2_tooltip:
+          "Το CODE είναι προσωρινό υπόδειγμα έως ότου πληκτρολογήσετε κωδικό· τα αρχεία ταξινομούνται χρονολογικά με ημερομηνία από τα DATE TAKEN EXIF μεταδεδομένα της/ων εικόνας/ων (ή με χειροκίνητη σειρά) με βάση τη ρυθμισμένη διάταξη",
+        code_prompt: "Εισαγάγετε τον κωδικό αντικειμένου (π.χ. EBE01):",
+        preview_label: "Προεπισκόπηση Μορφής Εξόδου:",
+        copyright: "PhotoSyntaxis · Andromachi Georgiou © 2026 · MIT License",
+        rename_btn: "Μετονομασία Επιλεγμένων Εικόνων  →",
+        rename_tooltip: "Επεξεργασία και μετονομασία εικόνων με βάση την ημερομηνία DATE TAKEN EXIF (ή χειροκίνητη σειρά) και τον κωδικό",
+        progress_preparing: "Προετοιμασία αρχείων, διατήρηση μεταδεδομένων & έλεγχος μεγέθους... ({done}/{total})",
+        progress_zipping: "Δημιουργία αρχείου ZIP... ({percent}%)",
+        progress_downloading: "Έναρξη λήψης...",
+        missing_date_title: "Λείπει η Ημερομηνία Λήψης",
+        missing_date_heading: "Λείπουν Μεταδεδομένα 'Ημερομηνίας Λήψης'",
+        edit_date_heading: "Επεξεργασία 'Ημερομηνίας Λήψης'",
+        bulk_date_heading: "Μαζική Επεξεργασία 'Ημερομηνίας Λήψης' ({count} επιλεγμένα)",
+        bulk_date_files_summary: "{count} επιλεγμένες εικόνες",
+        file_prefix: "Αρχείο",
+        enter_date_prompt: "Εισαγάγετε ημερομηνία (ΗΗΜΜΕΕΕΕ, π.χ. 27112026):",
+        apply_all: "Εφαρμογή αυτής της ημερομηνίας σε όλες τις υπόλοιπες εικόνες χωρίς ημερομηνία",
+        cancel_btn: "Ακύρωση",
+        cancel_tooltip: "Ακύρωση καταχώρισης ημερομηνίας",
+        confirm_btn: "Επιβεβαίωση Ημερομηνίας",
+        confirm_tooltip: "Επιβεβαίωση και χρήση της ημερομηνίας",
+        ok_btn: "Εντάξει",
+        err_format_title: "Μη Έγκυρη Μορφή",
+        err_format_msg: "Εισαγάγετε ακριβώς 8 ψηφία στη μορφή ΗΗΜΜΕΕΕΕ (π.χ. 27112026).",
+        err_date_title: "Μη Έγκυρη Ημερομηνία",
+        err_date_msg: "Αυτή δεν είναι έγκυρη ημερομηνία ημερολογίου. Χρησιμοποιήστε ΗΗΜΜΕΕΕΕ (π.χ. 27112026).",
+        err_settings_title: "Μη Έγκυρες Ρυθμίσεις",
+        err_settings_msg: "Ελέγξτε τις αριθμητικές τιμές: το μέγιστο μέγεθος πρέπει να είναι 0.1–100 MB, η έναρξη αρίθμησης >= 0 και τα ψηφία 1–8.",
+        err_no_img_title: "Χωρίς Εικόνες",
+        err_no_img_msg: "Επιλέξτε πρώτα τουλάχιστον μία εικόνα.",
+        err_no_code_title: "Λείπει ο Κωδικός",
+        err_no_code_msg: "Εισαγάγετε έναν κωδικό ταξινόμησης.",
+        cancelled_title: "Ακυρώθηκε",
+        cancelled_msg: "Η μετονομασία ακυρώθηκε από τον χρήστη.",
+        done_title: "Ολοκλήρωση Μετονομασίας",
+        done_msg: "Μετονομάστηκαν με επιτυχία {total} {word}.\n\nΠρώτο αρχείο: {example_name}",
+      },
+    };
+
+    const VALID_NAME_TOKENS = new Set(["code", "date", "numbering"]);
+    const VALID_DATE_FORMATS = new Set(["DDMMYYYY", "YYYYMMDD", "MMDDYYYY", "DD-MM-YYYY", "YYYY-MM-DD"]);
+    const VALID_SEPARATORS = new Set(["_", "-", ".", ""]);
+    const VALID_NUMBERING_STYLES = new Set(["auto_pad", "pad_2", "pad_3", "pad_4", "raw"]);
+    const VALID_OUTPUT_FORMATS = new Set(["original", "image/jpeg", "image/webp", "image/png"]);
+
+    function sanitizeNameOrder(rawOrder) {
+      if (!Array.isArray(rawOrder)) return [...DEFAULT_SETTINGS.nameOrder];
+      const cleaned = [];
+      for (const tok of rawOrder) {
+        if (VALID_NAME_TOKENS.has(tok) && !cleaned.includes(tok)) {
+          cleaned.push(tok);
+        }
+      }
+      for (const tok of DEFAULT_SETTINGS.nameOrder) {
+        if (!cleaned.includes(tok)) {
+          cleaned.push(tok);
+        }
+      }
+      return cleaned;
+    }
+
+    function reconcileSlotOrder(slots) {
+      const all = ["code", "date", "numbering"];
+      const normalized = slots.map((s) => (VALID_NAME_TOKENS.has(s) ? s : "code"));
+      const counts = { code: 0, date: 0, numbering: 0 };
+      normalized.forEach((s) => { counts[s] += 1; });
+
+      const missing = all.filter((t) => counts[t] === 0);
+      if (missing.length === 0) return normalized;
+
+      const result = [...normalized];
+      for (let i = 0; i < result.length && missing.length > 0; i++) {
+        if (counts[result[i]] > 1) {
+          counts[result[i]] -= 1;
+          result[i] = missing.shift();
+        }
+      }
+      return result;
+    }
+
+    function sanitizeZipPattern(rawPattern) {
+      if (typeof rawPattern !== "string") return DEFAULT_SETTINGS.zipNamePattern;
+      const trimmed = rawPattern.trim().replace(/[\\/:*?"<>|]/g, "_");
+      if (!trimmed) return DEFAULT_SETTINGS.zipNamePattern;
+      return trimmed.toLowerCase().endsWith(".zip") ? trimmed : `${trimmed}.zip`;
+    }
+
+    function sanitizeSettings(raw) {
+      const src = raw && typeof raw === "object" ? raw : {};
+      const maxSizeMb = Number(src.maxSizeMb);
+      const startNumber = Number(src.startNumber);
+      const minPadWidth = Number(src.minPadWidth);
+      const compressionMode = src.compressionMode === "size" ? "size" : "dimensions";
+      const outputFormat = VALID_OUTPUT_FORMATS.has(src.outputFormat) ? src.outputFormat : DEFAULT_SETTINGS.outputFormat;
+      const dateFormat = VALID_DATE_FORMATS.has(src.dateFormat) ? src.dateFormat : DEFAULT_SETTINGS.dateFormat;
+      const separator = VALID_SEPARATORS.has(src.separator) ? src.separator : DEFAULT_SETTINGS.separator;
+      const numberingStyle = VALID_NUMBERING_STYLES.has(src.numberingStyle)
+        ? src.numberingStyle
+        : DEFAULT_SETTINGS.numberingStyle;
+
+      return {
+        compressEnabled: typeof src.compressEnabled === "boolean" ? src.compressEnabled : DEFAULT_SETTINGS.compressEnabled,
+        maxSizeMb: Number.isFinite(maxSizeMb) && maxSizeMb >= 0.1 && maxSizeMb <= 100
+          ? Number(maxSizeMb.toFixed(2))
+          : DEFAULT_SETTINGS.maxSizeMb,
+        compressionMode,
+        outputFormat,
+        zipNamePattern: sanitizeZipPattern(src.zipNamePattern),
+        autoSortChrono: typeof src.autoSortChrono === "boolean" ? src.autoSortChrono : DEFAULT_SETTINGS.autoSortChrono,
+        startNumber: Number.isInteger(startNumber) && startNumber >= 0
+          ? startNumber
+          : DEFAULT_SETTINGS.startNumber,
+        minPadWidth: Number.isInteger(minPadWidth) && minPadWidth >= 1 && minPadWidth <= 8
+          ? minPadWidth
+          : DEFAULT_SETTINGS.minPadWidth,
+        bundleZip: typeof src.bundleZip === "boolean" ? src.bundleZip : DEFAULT_SETTINGS.bundleZip,
+        showHoverPreview: typeof src.showHoverPreview === "boolean" ? src.showHoverPreview : DEFAULT_SETTINGS.showHoverPreview,
+        nameOrder: sanitizeNameOrder(src.nameOrder),
+        dateFormat,
+        separator,
+        numberingStyle,
+      };
+    }
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+        if (raw) {
+          return sanitizeSettings(JSON.parse(raw));
+        }
+      } catch {
+        // Ignore storage restrictions
+      }
+      return sanitizeSettings(DEFAULT_SETTINGS);
+    }
+
+    function saveSettings(nextSettings) {
+      try {
+        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(nextSettings));
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+
+    function getMaxBytesFromSettings() {
+      return Math.round(appSettings.maxSizeMb * 1024 * 1024);
+    }
+
+    function getSavedLanguage() {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "en" || saved === "el") return saved;
+      } catch {
+        // Ignore storage restrictions
+      }
+      return "el";
+    }
+
+    function saveLanguage(lang) {
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, lang);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+
+    let currentLang = getSavedLanguage();
+    let appSettings = loadSettings();
+    // Each item: { id, file, name, ext, objectUrl, previewSupported, naturalWidth, naturalHeight, exifDate, exifDateSource, manualDate, outputSize, compressed }
+    let selectedItems = [];
+    let selectedIds = new Set();
+    let lastClickedIndex = null;
+    let manualOrderActive = false;
+    let missingOnlyFilter = false;
+    let nextMissingCursor = 0;
+    let draggedRowId = null;
+    let isBusy = false;
+
+    const tr = (key) => TRANSLATIONS[currentLang][key];
+
+    // DOM refs
+    const headerTitle = document.getElementById("headerTitle");
+    const headerTagline = document.getElementById("headerTagline");
+    const settingsBtn = document.getElementById("settingsBtn");
+    const langBtn = document.getElementById("langBtn");
+    const sec1Title = document.getElementById("sec1Title");
+    const countBadge = document.getElementById("countBadge");
+    const fileInput = document.getElementById("fileInput");
+    const selectBtn = document.getElementById("selectBtn");
+    const removeBtn = document.getElementById("removeBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const sortChronoBtn = document.getElementById("sortChronoBtn");
+    const filterMissingBtn = document.getElementById("filterMissingBtn");
+    const nextMissingBtn = document.getElementById("nextMissingBtn");
+    const hoverHint = document.getElementById("hoverHint");
+    const fileListbox = document.getElementById("fileListbox");
+    const sec2Title = document.getElementById("sec2Title");
+    const codePrompt = document.getElementById("codePrompt");
+    const codeInput = document.getElementById("codeInput");
+    const previewLabel = document.getElementById("previewLabel");
+    const previewValue = document.getElementById("previewValue");
+    const progressWrap = document.getElementById("progressWrap");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressFill = document.getElementById("progressFill");
+    const renameBtn = document.getElementById("renameBtn");
+    const copyrightText = document.getElementById("copyrightText");
+
+    const hoverPreview = document.getElementById("hoverPreview");
+    const hoverPreviewImg = document.getElementById("hoverPreviewImg");
+    const hoverPreviewPlaceholder = document.getElementById("hoverPreviewPlaceholder");
+    const hoverPreviewCaption = document.getElementById("hoverPreviewCaption");
+    const hoverPreviewMeta = document.getElementById("hoverPreviewMeta");
+    const uiTooltip = document.getElementById("uiTooltip");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalCard = document.getElementById("modalCard");
+    const modalBody = document.getElementById("modalBody");
+
+    // --- File Size Formatting ---
+    function formatFileSize(bytes) {
+      if (typeof bytes !== "number" || Number.isNaN(bytes) || bytes < 0) return "—";
+      if (bytes < 1024) return `${bytes} B`;
+      const kb = bytes / 1024;
+      if (kb < 1024) return `${kb.toFixed(1)} KB`;
+      const mb = bytes / (1024 * 1024);
+      return `${mb.toFixed(2)} MB`;
+    }
+
+    // --- JPEG Segment Extraction & Non-Destructive Preservation ---
+    async function extractJpegMetadataSegments(file) {
+      const preservedOtherSegments = [];
+      let originalExifApp1 = null;
+
+      try {
+        const buf = await file.slice(0, 1048576).arrayBuffer();
+        const view = new DataView(buf);
+        if (view.byteLength < 12 || view.getUint16(0, false) !== 0xffd8) {
+          return { originalExifApp1: null, preservedOtherSegments: [] };
+        }
+
+        let offset = 2;
+        while (offset + 4 <= view.byteLength) {
+          const marker = view.getUint16(offset, false);
+          if (marker === 0xffda || marker === 0xffd9) break; // SOS or EOI
+          if ((marker & 0xff00) !== 0xff00) break;
+          const segLen = view.getUint16(offset + 2, false);
+          if (segLen < 2 || offset + 2 + segLen > view.byteLength) break;
+
+          const segBytes = new Uint8Array(buf.slice(offset, offset + 2 + segLen));
+          if (marker === 0xffe1 && segLen >= 8) {
+            const h0 = view.getUint8(offset + 4);
+            const h1 = view.getUint8(offset + 5);
+            const h2 = view.getUint8(offset + 6);
+            const h3 = view.getUint8(offset + 7);
+            if (h0 === 0x45 && h1 === 0x78 && h2 === 0x69 && h3 === 0x66) {
+              originalExifApp1 = segBytes;
+            } else {
+              preservedOtherSegments.push(segBytes);
+            }
+          } else if (
+            (marker >= 0xffe2 && marker <= 0xffed) ||
+            marker === 0xffef ||
+            marker === 0xfffe
+          ) {
+            preservedOtherSegments.push(segBytes);
+          }
+
+          offset += 2 + segLen;
+        }
+      } catch {
+        // Ignore segment parsing errors
+      }
+
+      return { originalExifApp1, preservedOtherSegments };
+    }
+
+    function formatExifTimestampFromDateStr(ddmmyyyy) {
+      if (!ddmmyyyy || !/^\d{8}$/.test(ddmmyyyy)) {
+        return "2026:01:01 12:00:00";
+      }
+      const day = ddmmyyyy.slice(0, 2);
+      const month = ddmmyyyy.slice(2, 4);
+      const year = ddmmyyyy.slice(4, 8);
+      return `${year}:${month}:${day} 12:00:00`;
+    }
+
+    function writeAsciiToBytes(bytes, offset, text, maxLen) {
+      const len = Math.min(text.length, maxLen);
+      for (let i = 0; i < len; i++) {
+        bytes[offset + i] = text.charCodeAt(i);
+      }
+      if (len < maxLen) {
+        bytes[offset + len] = 0;
+      }
+    }
+
+    function updateDateTagsInExifSegment(app1Bytes, ddmmyyyy) {
+      if (!app1Bytes || app1Bytes.length < 18) return app1Bytes;
+      const copy = new Uint8Array(app1Bytes);
+      const view = new DataView(copy.buffer, copy.byteOffset, copy.byteLength);
+      const tiffStart = 10;
+      if (tiffStart + 8 > copy.length) return copy;
+
+      const b0 = view.getUint8(tiffStart);
+      const b1 = view.getUint8(tiffStart + 1);
+      const little = b0 === 0x49 && b1 === 0x49;
+      const big = b0 === 0x4d && b1 === 0x4d;
+      if (!little && !big) return copy;
+
+      const tsStr = formatExifTimestampFromDateStr(ddmmyyyy);
+      const targetTags = new Set([36867, 36868, 306]);
+      const visitedIfds = new Set();
+
+      const patchIfd = (ifdStart) => {
+        if (!ifdStart || ifdStart < tiffStart || ifdStart + 2 > copy.length || visitedIfds.has(ifdStart)) {
+          return;
+        }
+        visitedIfds.add(ifdStart);
+        const count = view.getUint16(ifdStart, little);
+        for (let i = 0; i < count; i++) {
+          const entryOff = ifdStart + 2 + i * 12;
+          if (entryOff + 12 > copy.length) break;
+          const tag = view.getUint16(entryOff, little);
+          const type = view.getUint16(entryOff + 2, little);
+          const numValues = view.getUint32(entryOff + 4, little);
+          const valOrOff = view.getUint32(entryOff + 8, little);
+
+          if (tag === 34665) {
+            const subIfdStart = tiffStart + valOrOff;
+            patchIfd(subIfdStart);
+          } else if (targetTags.has(tag) && type === 2 && numValues >= 20) {
+            let dataOff = entryOff + 8;
+            if (numValues > 4) {
+              dataOff = tiffStart + valOrOff;
+            }
+            if (dataOff >= 0 && dataOff + 20 <= copy.length) {
+              writeAsciiToBytes(copy, dataOff, tsStr, 20);
+            }
+          }
+        }
+      };
+
+      const ifd0Rel = view.getUint32(tiffStart + 4, little);
+      patchIfd(tiffStart + ifd0Rel);
+      return copy;
+    }
+
+    function buildMinimalExifApp1(ddmmyyyy) {
+      const tsStr = formatExifTimestampFromDateStr(ddmmyyyy);
+      const ifd0Count = 2;
+      const exifIfdCount = 1;
+      const tiffHeaderSize = 8;
+      const ifd0Size = 2 + ifd0Count * 12 + 4;
+      const exifIfdOffset = tiffHeaderSize + ifd0Size;
+      const exifIfdSize = 2 + exifIfdCount * 12 + 4;
+      const str1Offset = exifIfdOffset + exifIfdSize;
+      const str2Offset = str1Offset + 20;
+      const tiffTotalSize = str2Offset + 20;
+
+      const exifPayloadSize = 6 + tiffTotalSize;
+      const segLength = 2 + exifPayloadSize;
+      const out = new Uint8Array(2 + segLength);
+      const view = new DataView(out.buffer);
+
+      out[0] = 0xff;
+      out[1] = 0xe1;
+      view.setUint16(2, segLength, false);
+
+      out[4] = 0x45;
+      out[5] = 0x78;
+      out[6] = 0x69;
+      out[7] = 0x66;
+      out[8] = 0x00;
+      out[9] = 0x00;
+
+      const t = 10;
+      out[t] = 0x49;
+      out[t + 1] = 0x49;
+      view.setUint16(t + 2, 42, true);
+      view.setUint32(t + 4, 8, true);
+
+      let p = t + 8;
+      view.setUint16(p, ifd0Count, true);
+      p += 2;
+
+      view.setUint16(p, 306, true);
+      view.setUint16(p + 2, 2, true);
+      view.setUint32(p + 4, 20, true);
+      view.setUint32(p + 8, str1Offset, true);
+      p += 12;
+
+      view.setUint16(p, 34665, true);
+      view.setUint16(p + 2, 4, true);
+      view.setUint32(p + 4, 1, true);
+      view.setUint32(p + 8, exifIfdOffset, true);
+      p += 12;
+
+      view.setUint32(p, 0, true);
+      p += 4;
+
+      p = t + exifIfdOffset;
+      view.setUint16(p, exifIfdCount, true);
+      p += 2;
+
+      view.setUint16(p, 36867, true);
+      view.setUint16(p + 2, 2, true);
+      view.setUint32(p + 4, 20, true);
+      view.setUint32(p + 8, str2Offset, true);
+      p += 12;
+
+      view.setUint32(p, 0, true);
+
+      writeAsciiToBytes(out, t + str1Offset, tsStr, 20);
+      writeAsciiToBytes(out, t + str2Offset, tsStr, 20);
+
+      return out;
+    }
+
+    async function injectMetadataIntoJpegBlob(jpegBlob, originalExifApp1, preservedOtherSegments, ddmmyyyy) {
+      const buf = await jpegBlob.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) {
+        return jpegBlob;
+      }
+
+      const exifSegment = originalExifApp1
+        ? updateDateTagsInExifSegment(originalExifApp1, ddmmyyyy)
+        : buildMinimalExifApp1(ddmmyyyy);
+
+      let insertPos = 2;
+      while (insertPos + 4 <= bytes.length && bytes[insertPos] === 0xff) {
+        const marker = (bytes[insertPos] << 8) | bytes[insertPos + 1];
+        if (marker === 0xffda || marker === 0xffd9) break;
+        const segLen = (bytes[insertPos + 2] << 8) | bytes[insertPos + 3];
+        if (segLen < 2 || insertPos + 2 + segLen > bytes.length) break;
+        if (marker === 0xffe0 || marker === 0xffe1) {
+          insertPos += 2 + segLen;
+        } else {
+          break;
+        }
+      }
+
+      const extraBytesLen = preservedOtherSegments.reduce((acc, s) => acc + s.length, 0);
+      const rest = bytes.subarray(insertPos);
+      const combined = new Uint8Array(2 + exifSegment.length + extraBytesLen + rest.length);
+
+      let pos = 0;
+      combined[pos++] = 0xff;
+      combined[pos++] = 0xd8;
+
+      combined.set(exifSegment, pos);
+      pos += exifSegment.length;
+
+      for (const seg of preservedOtherSegments) {
+        combined.set(seg, pos);
+        pos += seg.length;
+      }
+
+      combined.set(rest, pos);
+
+      return new Blob([combined], { type: "image/jpeg" });
+    }
+
+    // --- Format & Compression Helpers ---
+    function mimeToExtension(mimeType, fallbackExt) {
+      if (mimeType === "image/jpeg") return ".jpg";
+      if (mimeType === "image/webp") return ".webp";
+      if (mimeType === "image/png") return ".png";
+      return fallbackExt || ".jpg";
+    }
+
+    function getOriginalMimeType(file, ext) {
+      if (file.type === "image/jpeg" || file.type === "image/webp" || file.type === "image/png") {
+        return file.type;
+      }
+      if (ext === ".png") return "image/png";
+      if (ext === ".webp") return "image/webp";
+      return "image/jpeg";
+    }
+
+    function getTargetMimeType(file, ext, outputFormat = appSettings.outputFormat) {
+      if (outputFormat && outputFormat !== "original") {
+        return outputFormat;
+      }
+      return getOriginalMimeType(file, ext);
+    }
+
+    function getPlannedExtension(item) {
+      if (appSettings.outputFormat && appSettings.outputFormat !== "original") {
+        if (!item.previewSupported) return item.ext;
+        return mimeToExtension(appSettings.outputFormat, item.ext);
+      }
+      return item.ext;
+    }
+
+    function canvasToBlobAsync(canvas, mimeType, quality) {
+      return new Promise((resolve) => {
+        if (typeof quality === "number") {
+          canvas.toBlob((blob) => resolve(blob), mimeType, quality);
+        } else {
+          canvas.toBlob((blob) => resolve(blob), mimeType);
+        }
+      });
+    }
+
+    function loadImageElementFromUrl(url) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = (err) => reject(err);
+        img.src = url;
+      });
+    }
+
+    async function probeImageDimensions(item) {
+      if (!item.previewSupported || !item.objectUrl) return;
+      try {
+        const img = await loadImageElementFromUrl(item.objectUrl);
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        if (w > 0 && h > 0) {
+          item.naturalWidth = w;
+          item.naturalHeight = h;
+        }
+      } catch {
+        // Ignore dimension probe failures
+      }
+    }
+
+    async function processImageForExport(item, resolvedDate) {
+      const sourceBytes = item.file.size;
+      const maxBytes = getMaxBytesFromSettings();
+      const explicitFormat = appSettings.outputFormat && appSettings.outputFormat !== "original";
+      const needsCompression = Boolean(appSettings.compressEnabled && sourceBytes > maxBytes);
+
+      if (!item.previewSupported || (!explicitFormat && !needsCompression)) {
+        return {
+          blob: item.file,
+          ext: item.ext,
+          size: sourceBytes,
+          compressed: false,
+        };
+      }
+
+      const tempUrl = item.objectUrl || URL.createObjectURL(item.file);
+      const shouldRevokeTemp = !item.objectUrl;
+      const { originalExifApp1, preservedOtherSegments } = await extractJpegMetadataSegments(item.file);
+      const effectiveDate = resolvedDate || item.manualDate || item.exifDate;
+
+      try {
+        const img = await loadImageElementFromUrl(tempUrl);
+        const origW = img.naturalWidth || img.width;
+        const origH = img.naturalHeight || img.height;
+        if (!origW || !origH) {
+          return { blob: item.file, ext: item.ext, size: sourceBytes, compressed: false };
+        }
+        item.naturalWidth = origW;
+        item.naturalHeight = origH;
+
+        const chosenMime = getTargetMimeType(item.file, item.ext, appSettings.outputFormat);
+        const chosenExt = mimeToExtension(chosenMime, item.ext);
+        const candidates = [{ mime: chosenMime, ext: chosenExt }];
+        if (needsCompression && chosenMime !== "image/jpeg") {
+          candidates.push({ mime: "image/jpeg", ext: ".jpg" });
+        }
+
+        let bestBlob = null;
+        let bestExt = chosenExt;
+
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          return { blob: item.file, ext: item.ext, size: sourceBytes, compressed: false };
+        }
+
+        const finalizeCandidateBlob = async (rawBlob, cand) => {
+          if (!rawBlob) return null;
+          if (cand.mime === "image/jpeg") {
+            return await injectMetadataIntoJpegBlob(
+              rawBlob,
+              originalExifApp1,
+              preservedOtherSegments,
+              effectiveDate
+            );
+          }
+          return rawBlob;
+        };
+
+        const scaleSteps = !needsCompression
+          ? [1.0]
+          : appSettings.compressionMode === "dimensions"
+          ? [1.0, 0.85, 0.72, 0.6]
+          : [1.0, 0.82, 0.67, 0.55, 0.45, 0.37, 0.3, 0.25];
+
+        for (const cand of candidates) {
+          for (const scale of scaleSteps) {
+            const targetW = Math.max(1, Math.round(origW * scale));
+            const targetH = Math.max(1, Math.round(origH * scale));
+            canvas.width = targetW;
+            canvas.height = targetH;
+            ctx.clearRect(0, 0, targetW, targetH);
+            if (cand.mime === "image/jpeg") {
+              ctx.fillStyle = "#FFFFFF";
+              ctx.fillRect(0, 0, targetW, targetH);
+            }
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+            if (!needsCompression) {
+              const singleBlob =
+                cand.mime === "image/png"
+                  ? await finalizeCandidateBlob(await canvasToBlobAsync(canvas, "image/png"), cand)
+                  : await finalizeCandidateBlob(await canvasToBlobAsync(canvas, cand.mime, 0.92), cand);
+              if (singleBlob) {
+                const changed = singleBlob.size !== sourceBytes || cand.ext !== item.ext;
+                return {
+                  blob: singleBlob,
+                  ext: cand.ext,
+                  size: singleBlob.size,
+                  compressed: changed,
+                };
+              }
+            } else if (cand.mime === "image/png") {
+              const pngBlob = await finalizeCandidateBlob(
+                await canvasToBlobAsync(canvas, "image/png"),
+                cand
+              );
+              if (pngBlob && (!bestBlob || pngBlob.size < bestBlob.size)) {
+                bestBlob = pngBlob;
+                bestExt = cand.ext;
+              }
+              if (pngBlob && pngBlob.size <= maxBytes) {
+                return {
+                  blob: pngBlob,
+                  ext: cand.ext,
+                  size: pngBlob.size,
+                  compressed: true,
+                };
+              }
+            } else {
+              const qualities = [0.9, 0.82, 0.74, 0.65, 0.55, 0.45];
+              for (const q of qualities) {
+                const blob = await finalizeCandidateBlob(
+                  await canvasToBlobAsync(canvas, cand.mime, q),
+                  cand
+                );
+                if (blob && (!bestBlob || blob.size < bestBlob.size)) {
+                  bestBlob = blob;
+                  bestExt = cand.ext;
+                }
+                if (blob && blob.size <= maxBytes) {
+                  return {
+                    blob,
+                    ext: cand.ext,
+                    size: blob.size,
+                    compressed: true,
+                  };
+                }
+              }
+            }
+          }
+        }
+
+        if (bestBlob && (bestBlob.size < sourceBytes || bestExt !== item.ext)) {
+          return {
+            blob: bestBlob,
+            ext: bestExt,
+            size: bestBlob.size,
+            compressed: bestBlob.size < sourceBytes,
+          };
+        }
+
+        return {
+          blob: item.file,
+          ext: item.ext,
+          size: sourceBytes,
+          compressed: false,
+        };
+      } catch {
+        return {
+          blob: item.file,
+          ext: item.ext,
+          size: sourceBytes,
+          compressed: false,
+        };
+      } finally {
+        if (shouldRevokeTemp) {
+          URL.revokeObjectURL(tempUrl);
+        }
+      }
+    }
+
+    // --- Format Detection ---
+    function isSupportedImageFile(file) {
+      if (file.type && file.type.startsWith("image/")) {
+        return true;
+      }
+      const name = file.name || "";
+      const dotIdx = name.lastIndexOf(".");
+      if (dotIdx < 0) return false;
+      const ext = name.slice(dotIdx).toLowerCase();
+      return SUPPORTED_IMAGE_EXTENSIONS.has(ext);
+    }
+
+    function canBrowserRenderImage(file, ext) {
+      const nonRenderableExts = new Set([
+        ".tif", ".tiff", ".heic", ".heif",
+        ".raw", ".cr2", ".cr3", ".crw", ".nef", ".nrw",
+        ".arw", ".srf", ".sr2", ".dng", ".orf", ".pef",
+        ".raf", ".rw2", ".erf", ".kdc", ".dcr", ".mrw",
+        ".dds", ".tga", ".icb", ".vda", ".vst", ".pcx", ".wbmp", ".xbm", ".xpm"
+      ]);
+      if (nonRenderableExts.has(ext)) return false;
+      return Boolean(file.type && file.type.startsWith("image/")) || SUPPORTED_IMAGE_EXTENSIONS.has(ext);
+    }
+
+    // --- Tooltips ---
+    let tooltipTimer = null;
+    function hideTooltip() {
+      clearTimeout(tooltipTimer);
+      uiTooltip.style.display = "none";
+    }
+
+    function attachTooltipElement(el, key) {
+      el.addEventListener("mouseenter", () => {
+        hideTooltip();
+        tooltipTimer = setTimeout(() => {
+          const rect = el.getBoundingClientRect();
+          uiTooltip.textContent = tr(key);
+          uiTooltip.style.left = `${Math.max(8, rect.left + 10)}px`;
+          uiTooltip.style.top = `${rect.bottom + 6}px`;
+          uiTooltip.style.display = "block";
+        }, 350);
+      });
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("mousedown", hideTooltip);
+    }
+
+    document.querySelectorAll("[data-tooltip]").forEach((el) => {
+      attachTooltipElement(el, el.getAttribute("data-tooltip"));
+    });
+
+    // --- EXIF DateTimeOriginal (36867) / DateTime (306) Parser for JPEG ---
+    async function getExifDateInfo(file) {
+      try {
+        const buf = await file.slice(0, 131072).arrayBuffer();
+        const view = new DataView(buf);
+        if (view.byteLength < 12 || view.getUint16(0, false) !== 0xffd8) {
+          return { date: null, source: null };
+        }
+
+        let offset = 2;
+        while (offset + 4 < view.byteLength) {
+          const marker = view.getUint16(offset, false);
+          const size = view.getUint16(offset + 2, false);
+          if (marker === 0xffe1) {
+            const exifHeader = String.fromCharCode(
+              view.getUint8(offset + 4),
+              view.getUint8(offset + 5),
+              view.getUint8(offset + 6),
+              view.getUint8(offset + 7)
+            );
+            if (exifHeader === "Exif") {
+              const tiffStart = offset + 10;
+              const endianStr = String.fromCharCode(
+                view.getUint8(tiffStart),
+                view.getUint8(tiffStart + 1)
+              );
+              const little = endianStr === "II";
+              const ifd0Rel = view.getUint32(tiffStart + 4, little);
+              const ifd0Start = tiffStart + ifd0Rel;
+
+              const parsed = scanIfdForDate(view, tiffStart, ifd0Start, little);
+              if (parsed) return parsed;
+            }
+          }
+          if ((marker & 0xff00) !== 0xff00 || size < 2) break;
+          offset += 2 + size;
+        }
+      } catch {
+        // Fall back to manual date prompt
+      }
+      return { date: null, source: null };
+    }
+
+    async function getExifDate(file) {
+      const info = await getExifDateInfo(file);
+      return info.date;
+    }
+
+    function scanIfdForDate(view, tiffStart, ifdStart, little) {
+      if (ifdStart + 2 > view.byteLength) return null;
+      const count = view.getUint16(ifdStart, little);
+      let dateTimeFallback = null;
+      let exifSubIfdOffset = null;
+
+      for (let i = 0; i < count; i++) {
+        const entryOffset = ifdStart + 2 + i * 12;
+        if (entryOffset + 12 > view.byteLength) break;
+
+        const tag = view.getUint16(entryOffset, little);
+        const type = view.getUint16(entryOffset + 2, little);
+        const numValues = view.getUint32(entryOffset + 4, little);
+        const valueOrOffset = view.getUint32(entryOffset + 8, little);
+
+        if (tag === 34665) {
+          exifSubIfdOffset = tiffStart + valueOrOffset;
+        } else if (tag === 36867 && type === 2 && numValues >= 10) {
+          const str = readAsciiTag(view, tiffStart, entryOffset, numValues, valueOrOffset, little);
+          const formatted = parseExifDateString(str);
+          if (formatted) return { date: formatted, source: "exif_original" };
+        } else if (tag === 306 && type === 2 && numValues >= 10) {
+          const str = readAsciiTag(view, tiffStart, entryOffset, numValues, valueOrOffset, little);
+          const formatted = parseExifDateString(str);
+          if (formatted) {
+            dateTimeFallback = { date: formatted, source: "exif_datetime" };
+          }
+        }
+      }
+
+      if (exifSubIfdOffset && exifSubIfdOffset !== ifdStart) {
+        const subDate = scanIfdForDate(view, tiffStart, exifSubIfdOffset, little);
+        if (subDate) return subDate;
+      }
+
+      return dateTimeFallback;
+    }
+
+    function readAsciiTag(view, tiffStart, entryOffset, numValues, valueOrOffset, little) {
+      const byteLength = numValues;
+      let start = entryOffset + 8;
+      if (byteLength > 4) {
+        start = tiffStart + valueOrOffset;
+      }
+      if (start < 0 || start + byteLength > view.byteLength) return "";
+      let chars = "";
+      for (let j = 0; j < Math.min(byteLength, 19); j++) {
+        const code = view.getUint8(start + j);
+        if (code === 0) break;
+        chars += String.fromCharCode(code);
+      }
+      return chars;
+    }
+
+    function parseExifDateString(raw) {
+      const m = /^(\d{4}):(\d{2}):(\d{2})/.exec(raw.trim());
+      if (!m) return null;
+      const year = Number(m[1]);
+      const month = Number(m[2]);
+      const day = Number(m[3]);
+      if (!isValidCalendarDate(day, month, year)) return null;
+      return `${String(day).padStart(2, "0")}${String(month).padStart(2, "0")}${year}`;
+    }
+
+    function isValidCalendarDate(day, month, year) {
+      if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+      const dt = new Date(Date.UTC(year, month - 1, day));
+      return (
+        dt.getUTCFullYear() === year &&
+        dt.getUTCMonth() === month - 1 &&
+        dt.getUTCDate() === day
+      );
+    }
+
+    function toIsoSortKey(ddmmyyyy) {
+      return `${ddmmyyyy.slice(4, 8)}${ddmmyyyy.slice(2, 4)}${ddmmyyyy.slice(0, 2)}`;
+    }
+
+    function formatDateToken(ddmmyyyy, dateFormat = appSettings.dateFormat) {
+      if (!ddmmyyyy || !/^\d{8}$/.test(ddmmyyyy)) {
+        return dateFormat;
+      }
+      const dd = ddmmyyyy.slice(0, 2);
+      const mm = ddmmyyyy.slice(2, 4);
+      const yyyy = ddmmyyyy.slice(4, 8);
+      switch (dateFormat) {
+        case "YYYYMMDD":
+          return `${yyyy}${mm}${dd}`;
+        case "MMDDYYYY":
+          return `${mm}${dd}${yyyy}`;
+        case "DD-MM-YYYY":
+          return `${dd}-${mm}-${yyyy}`;
+        case "YYYY-MM-DD":
+          return `${yyyy}-${mm}-${dd}`;
+        case "DDMMYYYY":
+        default:
+          return `${dd}${mm}${yyyy}`;
+      }
+    }
+
+    function formatNumberToken(
+      numValue,
+      totalCount = 1,
+      numberingStyle = appSettings.numberingStyle,
+      minPadWidth = appSettings.minPadWidth,
+      startNumber = appSettings.startNumber
+    ) {
+      if (numberingStyle === "raw") {
+        return String(numValue);
+      }
+      if (numberingStyle === "pad_2") {
+        return String(numValue).padStart(2, "0");
+      }
+      if (numberingStyle === "pad_3") {
+        return String(numValue).padStart(3, "0");
+      }
+      if (numberingStyle === "pad_4") {
+        return String(numValue).padStart(4, "0");
+      }
+      const maxNum = startNumber + Math.max(totalCount - 1, 0);
+      const padWidth = Math.max(minPadWidth, String(maxNum).length);
+      return String(numValue).padStart(padWidth, "0");
+    }
+
+    function buildFormattedBaseName({
+      code,
+      resolvedDate,
+      numValue,
+      totalCount = 1,
+      cfg = appSettings,
+    }) {
+      const codePart = code || "CODE";
+      const datePart = resolvedDate
+        ? formatDateToken(resolvedDate, cfg.dateFormat)
+        : cfg.dateFormat;
+      const numPart = formatNumberToken(
+        numValue,
+        totalCount,
+        cfg.numberingStyle,
+        cfg.minPadWidth,
+        cfg.startNumber
+      );
+
+      const parts = cfg.nameOrder.map((tok) => {
+        if (tok === "code") return codePart;
+        if (tok === "date") return datePart;
+        return numPart;
+      });
+
+      return parts.join(cfg.separator);
+    }
+
+    function buildZipArchiveFilename(userCode, renamedPairs) {
+      const rawPattern = sanitizeZipPattern(appSettings.zipNamePattern || DEFAULT_SETTINGS.zipNamePattern);
+      const firstDate = renamedPairs[0] && renamedPairs[0].rawDateStr
+        ? formatDateToken(renamedPairs[0].rawDateStr, appSettings.dateFormat)
+        : formatDateToken("27112026", appSettings.dateFormat);
+      const replaced = rawPattern
+        .replaceAll("{code}", userCode || "CODE")
+        .replaceAll("{date}", firstDate)
+        .replaceAll("{count}", String(renamedPairs.length))
+        .replace(/[\\/:*?"<>|]/g, "_");
+      return replaced.toLowerCase().endsWith(".zip") ? replaced : `${replaced}.zip`;
+    }
+
+    // --- Modal Dialogs with Focus Trap & Keyboard Support ---
+    function trapFocusInModal(e) {
+      if (!modalBackdrop.classList.contains("open") || e.key !== "Tab") return;
+      const focusables = Array.from(
+        modalBody.querySelectorAll('button, input, select, [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => !el.disabled && el.offsetParent !== null);
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (e.shiftKey) {
+        if (document.activeElement === first || !modalBody.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last || !modalBody.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    document.addEventListener("keydown", trapFocusInModal);
+
+    function showAlertModal(title, message) {
+      const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      return new Promise((resolve) => {
+        modalCard.classList.remove("modal-card-wide");
+        modalBody.innerHTML = `
+          <h3 class="modal-heading">${escapeHtml(title)}</h3>
+          <p class="modal-msg">${escapeHtml(message)}</p>
+          <div class="modal-actions">
+            <button type="button" class="btn-primary" id="modalOkBtn">${escapeHtml(tr("ok_btn"))}</button>
+          </div>
+        `;
+        modalBackdrop.classList.add("open");
+        const okBtn = document.getElementById("modalOkBtn");
+        okBtn.focus();
+
+        const close = () => {
+          document.removeEventListener("keydown", onKeyDown);
+          modalBackdrop.classList.remove("open");
+          if (previousFocus && previousFocus.isConnected) {
+            previousFocus.focus();
+          }
+          resolve();
+        };
+
+        const onKeyDown = (e) => {
+          if (!modalBackdrop.classList.contains("open")) return;
+          if (e.key === "Enter" || e.key === "Escape") {
+            e.preventDefault();
+            close();
+          }
+        };
+
+        document.addEventListener("keydown", onKeyDown);
+        okBtn.addEventListener("click", close);
+      });
+    }
+
+    function openSettingsModal() {
+      hideTooltip();
+      hideHoverPreview();
+      if (isBusy) return;
+
+      const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      modalCard.classList.add("modal-card-wide");
+
+      const elemOptionHtml = (selectedTok) => `
+        <option value="code" ${selectedTok === "code" ? "selected" : ""}>${escapeHtml(tr("settings_elem_code"))}</option>
+        <option value="date" ${selectedTok === "date" ? "selected" : ""}>${escapeHtml(tr("settings_elem_date"))}</option>
+        <option value="numbering" ${selectedTok === "numbering" ? "selected" : ""}>${escapeHtml(tr("settings_elem_numbering"))}</option>
+      `;
+
+      modalBody.innerHTML = `
+        <h3 class="modal-heading">${escapeHtml(tr("settings_heading"))}</h3>
+
+        <div class="settings-tabs" role="tablist">
+          <button type="button" class="settings-tab-btn active" id="tabBtnGeneral" role="tab" aria-selected="true" data-tab="general">${escapeHtml(tr("settings_tab_general"))}</button>
+          <button type="button" class="settings-tab-btn" id="tabBtnAdvanced" role="tab" aria-selected="false" data-tab="advanced">${escapeHtml(tr("settings_tab_advanced"))}</button>
+        </div>
+
+        <div class="settings-tab-panel active" id="tabPanelGeneral" role="tabpanel">
+          <div class="settings-section">
+            <p class="settings-section-title">${escapeHtml(tr("settings_sec_compression"))}</p>
+            <label class="modal-check">
+              <input type="checkbox" id="optCompressEnabled" ${appSettings.compressEnabled ? "checked" : ""} />
+              <span>${escapeHtml(tr("settings_compress_label"))}</span>
+            </label>
+            <div class="settings-grid">
+              <div class="settings-field">
+                <label for="optMaxSizeMb">${escapeHtml(tr("settings_max_mb_label"))}</label>
+                <input type="number" id="optMaxSizeMb" step="0.1" min="0.1" max="100" value="${escapeHtml(appSettings.maxSizeMb)}" />
+              </div>
+              <div class="settings-field">
+                <label for="optCompressionMode">${escapeHtml(tr("settings_comp_mode_label"))}</label>
+                <select id="optCompressionMode">
+                  <option value="dimensions" ${appSettings.compressionMode === "dimensions" ? "selected" : ""}>${escapeHtml(tr("settings_comp_mode_dims"))}</option>
+                  <option value="size" ${appSettings.compressionMode === "size" ? "selected" : ""}>${escapeHtml(tr("settings_comp_mode_size"))}</option>
+                </select>
+              </div>
+              <div class="settings-field">
+                <label for="optOutputFormat">${escapeHtml(tr("settings_output_format_label"))}</label>
+                <select id="optOutputFormat">
+                  <option value="original" ${appSettings.outputFormat === "original" ? "selected" : ""}>${escapeHtml(tr("settings_out_fmt_original"))}</option>
+                  <option value="image/jpeg" ${appSettings.outputFormat === "image/jpeg" ? "selected" : ""}>${escapeHtml(tr("settings_out_fmt_jpeg"))}</option>
+                  <option value="image/webp" ${appSettings.outputFormat === "image/webp" ? "selected" : ""}>${escapeHtml(tr("settings_out_fmt_webp"))}</option>
+                  <option value="image/png" ${appSettings.outputFormat === "image/png" ? "selected" : ""}>${escapeHtml(tr("settings_out_fmt_png"))}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <p class="settings-section-title">${escapeHtml(tr("settings_sec_workflow"))}</p>
+            <label class="modal-check">
+              <input type="checkbox" id="optAutoSortChrono" ${appSettings.autoSortChrono ? "checked" : ""} />
+              <span>${escapeHtml(tr("settings_auto_sort_label"))}</span>
+            </label>
+            <div class="settings-grid">
+              <div class="settings-field">
+                <label for="optStartNumber">${escapeHtml(tr("settings_start_num_label"))}</label>
+                <input type="number" id="optStartNumber" step="1" min="0" value="${escapeHtml(appSettings.startNumber)}" />
+              </div>
+              <div class="settings-field">
+                <label for="optMinPadWidth">${escapeHtml(tr("settings_pad_width_label"))}</label>
+                <input type="number" id="optMinPadWidth" step="1" min="1" max="8" value="${escapeHtml(appSettings.minPadWidth)}" />
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <p class="settings-section-title">${escapeHtml(tr("settings_sec_export"))}</p>
+            <label class="modal-check">
+              <input type="checkbox" id="optBundleZip" ${appSettings.bundleZip ? "checked" : ""} />
+              <span>${escapeHtml(tr("settings_bundle_zip_label"))}</span>
+            </label>
+            <div class="settings-grid-2" style="margin-bottom: 10px;">
+              <div class="settings-field">
+                <label for="optZipNamePattern">${escapeHtml(tr("settings_zip_pattern_label"))}</label>
+                <input type="text" id="optZipNamePattern" value="${escapeHtml(appSettings.zipNamePattern)}" />
+              </div>
+            </div>
+            <label class="modal-check" style="margin-bottom: 0;">
+              <input type="checkbox" id="optShowHoverPreview" ${appSettings.showHoverPreview ? "checked" : ""} />
+              <span>${escapeHtml(tr("settings_hover_preview_label"))}</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-tab-panel" id="tabPanelAdvanced" role="tabpanel">
+          <div class="settings-section">
+            <p class="settings-section-title">${escapeHtml(tr("settings_sec_name_order"))}</p>
+            <div class="settings-grid">
+              <div class="settings-field">
+                <label for="optSlot1">${escapeHtml(tr("settings_slot_1"))}</label>
+                <select id="optSlot1">${elemOptionHtml(appSettings.nameOrder[0])}</select>
+              </div>
+              <div class="settings-field">
+                <label for="optSlot2">${escapeHtml(tr("settings_slot_2"))}</label>
+                <select id="optSlot2">${elemOptionHtml(appSettings.nameOrder[1])}</select>
+              </div>
+              <div class="settings-field">
+                <label for="optSlot3">${escapeHtml(tr("settings_slot_3"))}</label>
+                <select id="optSlot3">${elemOptionHtml(appSettings.nameOrder[2])}</select>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <p class="settings-section-title">${escapeHtml(tr("settings_sec_name_parts"))}</p>
+            <div class="settings-grid">
+              <div class="settings-field">
+                <label for="optSeparator">${escapeHtml(tr("settings_separator_label"))}</label>
+                <select id="optSeparator">
+                  <option value="_" ${appSettings.separator === "_" ? "selected" : ""}>${escapeHtml(tr("settings_sep_underscore"))}</option>
+                  <option value="-" ${appSettings.separator === "-" ? "selected" : ""}>${escapeHtml(tr("settings_sep_hyphen"))}</option>
+                  <option value="." ${appSettings.separator === "." ? "selected" : ""}>${escapeHtml(tr("settings_sep_dot"))}</option>
+                  <option value="" ${appSettings.separator === "" ? "selected" : ""}>${escapeHtml(tr("settings_sep_none"))}</option>
+                </select>
+              </div>
+              <div class="settings-field">
+                <label for="optDateFormat">${escapeHtml(tr("settings_date_format_label"))}</label>
+                <select id="optDateFormat">
+                  <option value="DDMMYYYY" ${appSettings.dateFormat === "DDMMYYYY" ? "selected" : ""}>DDMMYYYY</option>
+                  <option value="YYYYMMDD" ${appSettings.dateFormat === "YYYYMMDD" ? "selected" : ""}>YYYYMMDD</option>
+                  <option value="MMDDYYYY" ${appSettings.dateFormat === "MMDDYYYY" ? "selected" : ""}>MMDDYYYY</option>
+                  <option value="DD-MM-YYYY" ${appSettings.dateFormat === "DD-MM-YYYY" ? "selected" : ""}>DD-MM-YYYY</option>
+                  <option value="YYYY-MM-DD" ${appSettings.dateFormat === "YYYY-MM-DD" ? "selected" : ""}>YYYY-MM-DD</option>
+                </select>
+              </div>
+              <div class="settings-field">
+                <label for="optNumberingStyle">${escapeHtml(tr("settings_numbering_style_label"))}</label>
+                <select id="optNumberingStyle">
+                  <option value="auto_pad" ${appSettings.numberingStyle === "auto_pad" ? "selected" : ""}>${escapeHtml(tr("settings_num_auto"))}</option>
+                  <option value="pad_2" ${appSettings.numberingStyle === "pad_2" ? "selected" : ""}>${escapeHtml(tr("settings_num_2"))}</option>
+                  <option value="pad_3" ${appSettings.numberingStyle === "pad_3" ? "selected" : ""}>${escapeHtml(tr("settings_num_3"))}</option>
+                  <option value="pad_4" ${appSettings.numberingStyle === "pad_4" ? "selected" : ""}>${escapeHtml(tr("settings_num_4"))}</option>
+                  <option value="raw" ${appSettings.numberingStyle === "raw" ? "selected" : ""}>${escapeHtml(tr("settings_num_raw"))}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="adv-preview-strip">
+            <span>${escapeHtml(tr("settings_adv_preview_label"))} </span>
+            <strong id="advLivePreview"></strong>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-spread">
+          <button type="button" class="btn-secondary" id="resetSettingsBtn">${escapeHtml(tr("settings_reset_btn"))}</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-secondary" id="cancelSettingsBtn">${escapeHtml(tr("cancel_btn"))}</button>
+            <button type="button" class="btn-primary" id="saveSettingsBtn">${escapeHtml(tr("settings_save_btn"))}</button>
+          </div>
+        </div>
+      `;
+      modalBackdrop.classList.add("open");
+
+      const tabBtns = Array.from(modalBody.querySelectorAll(".settings-tab-btn"));
+      const tabPanelGeneral = document.getElementById("tabPanelGeneral");
+      const tabPanelAdvanced = document.getElementById("tabPanelAdvanced");
+
+      const compressCb = document.getElementById("optCompressEnabled");
+      const maxMbInput = document.getElementById("optMaxSizeMb");
+      const compModeSelect = document.getElementById("optCompressionMode");
+      const outputFormatSelect = document.getElementById("optOutputFormat");
+      const zipNamePatternInput = document.getElementById("optZipNamePattern");
+      const autoSortCb = document.getElementById("optAutoSortChrono");
+      const startNumInput = document.getElementById("optStartNumber");
+      const padWidthInput = document.getElementById("optMinPadWidth");
+      const bundleZipCb = document.getElementById("optBundleZip");
+      const hoverPreviewCb = document.getElementById("optShowHoverPreview");
+
+      const slot1Select = document.getElementById("optSlot1");
+      const slot2Select = document.getElementById("optSlot2");
+      const slot3Select = document.getElementById("optSlot3");
+      const separatorSelect = document.getElementById("optSeparator");
+      const dateFormatSelect = document.getElementById("optDateFormat");
+      const numberingStyleSelect = document.getElementById("optNumberingStyle");
+      const advLivePreview = document.getElementById("advLivePreview");
+
+      const resetBtn = document.getElementById("resetSettingsBtn");
+      const cancelBtn = document.getElementById("cancelSettingsBtn");
+      const saveBtn = document.getElementById("saveSettingsBtn");
+
+      const activateTab = (tabName) => {
+        tabBtns.forEach((b) => {
+          const isTarget = b.dataset.tab === tabName;
+          b.classList.toggle("active", isTarget);
+          b.setAttribute("aria-selected", isTarget ? "true" : "false");
+        });
+        tabPanelGeneral.classList.toggle("active", tabName === "general");
+        tabPanelAdvanced.classList.toggle("active", tabName === "advanced");
+      };
+
+      tabBtns.forEach((b) => {
+        b.addEventListener("click", () => activateTab(b.dataset.tab));
+      });
+
+      const syncCompressionInputs = () => {
+        maxMbInput.disabled = !compressCb.checked;
+        compModeSelect.disabled = !compressCb.checked;
+      };
+      const syncZipInputs = () => {
+        zipNamePatternInput.disabled = !bundleZipCb.checked;
+      };
+      syncCompressionInputs();
+      syncZipInputs();
+      compressCb.addEventListener("change", syncCompressionInputs);
+      bundleZipCb.addEventListener("change", syncZipInputs);
+
+      let lastChangedSlotIdx = 0;
+      const onSlotChange = (changedIdx) => {
+        lastChangedSlotIdx = changedIdx;
+        const rawSlots = [slot1Select.value, slot2Select.value, slot3Select.value];
+        const all = ["code", "date", "numbering"];
+        const counts = { code: 0, date: 0, numbering: 0 };
+        rawSlots.forEach((v) => { counts[v] = (counts[v] || 0) + 1; });
+
+        const missing = all.filter((t) => counts[t] === 0);
+        if (missing.length > 0) {
+          for (let i = 0; i < 3 && missing.length > 0; i++) {
+            if (i !== lastChangedSlotIdx && counts[rawSlots[i]] > 1) {
+              counts[rawSlots[i]] -= 1;
+              rawSlots[i] = missing.shift();
+            }
+          }
+          slot1Select.value = rawSlots[0];
+          slot2Select.value = rawSlots[1];
+          slot3Select.value = rawSlots[2];
+        }
+        updateAdvPreview();
+      };
+
+      const updateAdvPreview = () => {
+        const startNum = Number.isInteger(Number(startNumInput.value)) && Number(startNumInput.value) >= 0
+          ? Number(startNumInput.value)
+          : DEFAULT_SETTINGS.startNumber;
+        const padW = Number.isInteger(Number(padWidthInput.value)) && Number(padWidthInput.value) >= 1 && Number(padWidthInput.value) <= 8
+          ? Number(padWidthInput.value)
+          : DEFAULT_SETTINGS.minPadWidth;
+
+        const draftCfg = {
+          nameOrder: reconcileSlotOrder([slot1Select.value, slot2Select.value, slot3Select.value]),
+          separator: separatorSelect.value,
+          dateFormat: dateFormatSelect.value,
+          numberingStyle: numberingStyleSelect.value,
+          minPadWidth: padW,
+          startNumber: startNum,
+        };
+
+        const sampleCode = codeInput.value.trim() || "CODE";
+        const sampleDate =
+          selectedItems.length > 0
+            ? (selectedItems[0].manualDate || selectedItems[0].exifDate || "27112026")
+            : "27112026";
+        const baseItemExt = selectedItems.length > 0 && selectedItems[0].ext ? selectedItems[0].ext : ".jpg";
+        const sampleExt =
+          outputFormatSelect.value && outputFormatSelect.value !== "original"
+            ? mimeToExtension(outputFormatSelect.value, baseItemExt)
+            : baseItemExt;
+        const base = buildFormattedBaseName({
+          code: sampleCode,
+          resolvedDate: sampleDate,
+          numValue: startNum,
+          totalCount: Math.max(selectedItems.length, 1),
+          cfg: draftCfg,
+        });
+        advLivePreview.textContent = `${base}${sampleExt}`;
+      };
+
+      slot1Select.addEventListener("change", () => onSlotChange(0));
+      slot2Select.addEventListener("change", () => onSlotChange(1));
+      slot3Select.addEventListener("change", () => onSlotChange(2));
+      separatorSelect.addEventListener("change", updateAdvPreview);
+      dateFormatSelect.addEventListener("change", updateAdvPreview);
+      numberingStyleSelect.addEventListener("change", updateAdvPreview);
+      outputFormatSelect.addEventListener("change", updateAdvPreview);
+      startNumInput.addEventListener("input", updateAdvPreview);
+      padWidthInput.addEventListener("input", updateAdvPreview);
+      updateAdvPreview();
+
+      const closeModal = () => {
+        document.removeEventListener("keydown", onSettingsKeyDown);
+        modalBackdrop.classList.remove("open");
+        modalCard.classList.remove("modal-card-wide");
+        if (previousFocus && previousFocus.isConnected) {
+          previousFocus.focus();
+        }
+      };
+
+      resetBtn.addEventListener("click", () => {
+        compressCb.checked = DEFAULT_SETTINGS.compressEnabled;
+        maxMbInput.value = String(DEFAULT_SETTINGS.maxSizeMb);
+        compModeSelect.value = DEFAULT_SETTINGS.compressionMode;
+        outputFormatSelect.value = DEFAULT_SETTINGS.outputFormat;
+        zipNamePatternInput.value = DEFAULT_SETTINGS.zipNamePattern;
+        autoSortCb.checked = DEFAULT_SETTINGS.autoSortChrono;
+        startNumInput.value = String(DEFAULT_SETTINGS.startNumber);
+        padWidthInput.value = String(DEFAULT_SETTINGS.minPadWidth);
+        bundleZipCb.checked = DEFAULT_SETTINGS.bundleZip;
+        hoverPreviewCb.checked = DEFAULT_SETTINGS.showHoverPreview;
+        slot1Select.value = DEFAULT_SETTINGS.nameOrder[0];
+        slot2Select.value = DEFAULT_SETTINGS.nameOrder[1];
+        slot3Select.value = DEFAULT_SETTINGS.nameOrder[2];
+        separatorSelect.value = DEFAULT_SETTINGS.separator;
+        dateFormatSelect.value = DEFAULT_SETTINGS.dateFormat;
+        numberingStyleSelect.value = DEFAULT_SETTINGS.numberingStyle;
+        syncCompressionInputs();
+        syncZipInputs();
+        updateAdvPreview();
+      });
+
+      cancelBtn.addEventListener("click", closeModal);
+
+      saveBtn.addEventListener("click", async () => {
+        const parsedMaxMb = Number(maxMbInput.value);
+        const parsedStartNum = Number(startNumInput.value);
+        const parsedPadWidth = Number(padWidthInput.value);
+
+        if (
+          !Number.isFinite(parsedMaxMb) || parsedMaxMb < 0.1 || parsedMaxMb > 100 ||
+          !Number.isInteger(parsedStartNum) || parsedStartNum < 0 ||
+          !Number.isInteger(parsedPadWidth) || parsedPadWidth < 1 || parsedPadWidth > 8
+        ) {
+          document.removeEventListener("keydown", onSettingsKeyDown);
+          await showAlertModal(tr("err_settings_title"), tr("err_settings_msg"));
+          document.addEventListener("keydown", onSettingsKeyDown);
+          modalCard.classList.add("modal-card-wide");
+          modalBackdrop.classList.add("open");
+          return;
+        }
+
+        appSettings = sanitizeSettings({
+          compressEnabled: compressCb.checked,
+          maxSizeMb: parsedMaxMb,
+          compressionMode: compModeSelect.value,
+          outputFormat: outputFormatSelect.value,
+          zipNamePattern: zipNamePatternInput.value,
+          autoSortChrono: autoSortCb.checked,
+          startNumber: parsedStartNum,
+          minPadWidth: parsedPadWidth,
+          bundleZip: bundleZipCb.checked,
+          showHoverPreview: hoverPreviewCb.checked,
+          nameOrder: reconcileSlotOrder([slot1Select.value, slot2Select.value, slot3Select.value]),
+          separator: separatorSelect.value,
+          dateFormat: dateFormatSelect.value,
+          numberingStyle: numberingStyleSelect.value,
+        });
+        saveSettings(appSettings);
+
+        if (appSettings.autoSortChrono && !manualOrderActive && selectedItems.length > 1) {
+          sortItemsChronologically();
+        }
+
+        closeModal();
+        applyLanguage();
+      });
+
+      const onSettingsKeyDown = (e) => {
+        if (!modalBackdrop.classList.contains("open")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeModal();
+        }
+      };
+
+      document.addEventListener("keydown", onSettingsKeyDown);
+      compressCb.focus();
+    }
+
+    function askManualDate(filename, options = {}) {
+      const headingText = options.heading || tr("missing_date_heading");
+      const initialValue = options.initialValue || "";
+      const showApplyAll = options.showApplyAll !== false;
+      const summaryLine = options.summaryLine || `${tr("file_prefix")}: ${filename}`;
+
+      hideTooltip();
+      const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      return new Promise((resolve) => {
+        modalCard.classList.remove("modal-card-wide");
+        modalBody.innerHTML = `
+          <h3 class="modal-heading">${escapeHtml(headingText)}</h3>
+          <p class="modal-file">${escapeHtml(summaryLine)}</p>
+          <label class="modal-prompt" for="manualDateInput">${escapeHtml(tr("enter_date_prompt"))}</label>
+          <input type="text" class="modal-input" id="manualDateInput" maxlength="8" inputmode="numeric" value="${escapeHtml(initialValue)}" />
+          ${
+            showApplyAll
+              ? `<label class="modal-check">
+                   <input type="checkbox" id="applyAllCheck" />
+                   <span>${escapeHtml(tr("apply_all"))}</span>
+                 </label>`
+              : ""
+          }
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="cancelDateBtn" data-tooltip="cancel_tooltip">${escapeHtml(tr("cancel_btn"))}</button>
+            <button type="button" class="btn-primary" id="confirmDateBtn" data-tooltip="confirm_tooltip">${escapeHtml(tr("confirm_btn"))}</button>
+          </div>
+        `;
+        modalBackdrop.classList.add("open");
+
+        const input = document.getElementById("manualDateInput");
+        const check = document.getElementById("applyAllCheck");
+        const cancelBtn = document.getElementById("cancelDateBtn");
+        const confirmBtn = document.getElementById("confirmDateBtn");
+        input.focus();
+        input.select();
+
+        let submitting = false;
+
+        const cleanupAndResolve = (val) => {
+          document.removeEventListener("keydown", onModalEscape);
+          modalBackdrop.classList.remove("open");
+          if (previousFocus && previousFocus.isConnected) {
+            previousFocus.focus();
+          }
+          resolve(val);
+        };
+
+        cancelBtn.addEventListener("click", () => {
+          cleanupAndResolve({ date: null, applyAll: false });
+        });
+
+        const submit = async () => {
+          if (submitting) return;
+          submitting = true;
+          try {
+            const raw = input.value.trim();
+            if (raw.length !== 8 || !/^\d{8}$/.test(raw)) {
+              await showAlertModal(tr("err_format_title"), tr("err_format_msg"));
+              input.focus();
+              return;
+            }
+            const day = Number(raw.slice(0, 2));
+            const month = Number(raw.slice(2, 4));
+            const year = Number(raw.slice(4, 8));
+            if (!isValidCalendarDate(day, month, year)) {
+              await showAlertModal(tr("err_date_title"), tr("err_date_msg"));
+              input.focus();
+              return;
+            }
+            cleanupAndResolve({ date: raw, applyAll: Boolean(check && check.checked) });
+          } finally {
+            submitting = false;
+          }
+        };
+
+        const onModalEscape = (e) => {
+          if (!modalBackdrop.classList.contains("open")) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            cleanupAndResolve({ date: null, applyAll: false });
+          }
+        };
+
+        document.addEventListener("keydown", onModalEscape);
+        confirmBtn.addEventListener("click", submit);
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            submit();
+          }
+        });
+      });
+    }
+
+    async function openBulkDateModalForSelected() {
+      if (isBusy || selectedIds.size === 0) return;
+      const targets = selectedItems.filter((it) => selectedIds.has(it.id));
+      if (targets.length === 0) return;
+
+      const commonDate =
+        targets[0].manualDate || targets[0].exifDate || "";
+      const { date: chosenDate } = await askManualDate(targets[0].name, {
+        heading: tr("bulk_date_heading").replace("{count}", targets.length),
+        summaryLine: `${tr("bulk_date_files_summary").replace("{count}", targets.length)} (${targets.map((t) => t.name).slice(0, 3).join(", ")}${targets.length > 3 ? ", …" : ""})`,
+        initialValue: commonDate,
+        showApplyAll: false,
+      });
+
+      if (!chosenDate) return;
+
+      for (const item of targets) {
+        item.manualDate = chosenDate;
+      }
+
+      if (appSettings.autoSortChrono && !manualOrderActive) {
+        sortItemsChronologically();
+      }
+      refreshFileList();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    // --- Hover Thumbnail Preview ---
+    function hideHoverPreview() {
+      hoverPreview.style.display = "none";
+      hoverPreviewImg.removeAttribute("src");
+      hoverPreviewImg.style.display = "none";
+      hoverPreviewPlaceholder.style.display = "none";
+      hoverPreviewMeta.style.display = "none";
+      hoverPreviewMeta.textContent = "";
+    }
+
+    function getDateSourceLabel(item) {
+      if (item.manualDate) return tr("meta_src_manual");
+      if (item.exifDateSource === "exif_original") return tr("meta_src_exif_orig");
+      if (item.exifDateSource === "exif_datetime") return tr("meta_src_exif_dt");
+      if (item.exifDate) return tr("meta_src_exif_orig");
+      return tr("meta_src_none");
+    }
+
+    function showHoverPreview(item, clientX, clientY) {
+      if (!appSettings.showHoverPreview) {
+        hideHoverPreview();
+        return;
+      }
+      const displayBytes = typeof item.outputSize === "number" ? item.outputSize : item.file.size;
+      hoverPreviewCaption.textContent = `${item.name} (${formatFileSize(displayBytes)})`;
+
+      const dimsText =
+        item.naturalWidth && item.naturalHeight
+          ? `${item.naturalWidth} × ${item.naturalHeight}`
+          : tr("meta_dims_na");
+      const srcText = getDateSourceLabel(item);
+      hoverPreviewMeta.textContent = `${tr("meta_dims_label")}: ${dimsText}\n${tr("meta_date_source_label")}: ${srcText}`;
+      hoverPreviewMeta.style.display = "block";
+
+      if (item.previewSupported && item.objectUrl) {
+        hoverPreviewPlaceholder.style.display = "none";
+        hoverPreviewImg.style.display = "block";
+        hoverPreviewImg.onerror = () => {
+          hoverPreviewImg.style.display = "none";
+          hoverPreviewPlaceholder.textContent = tr("no_preview_msg");
+          hoverPreviewPlaceholder.style.display = "flex";
+        };
+        hoverPreviewImg.src = item.objectUrl;
+      } else {
+        hoverPreviewImg.style.display = "none";
+        hoverPreviewPlaceholder.textContent = tr("no_preview_msg");
+        hoverPreviewPlaceholder.style.display = "flex";
+      }
+      hoverPreview.style.left = `${clientX + 18}px`;
+      hoverPreview.style.top = `${clientY + 14}px`;
+      hoverPreview.style.display = "block";
+    }
+
+    // --- Ordering, Collision Guard & Live Filename Preview ---
+    function sortItemsChronologically() {
+      selectedItems.sort((a, b) => {
+        const dA = a.manualDate || a.exifDate;
+        const dB = b.manualDate || b.exifDate;
+        if (dA && dB) {
+          const kA = toIsoSortKey(dA);
+          const kB = toIsoSortKey(dB);
+          if (kA !== kB) return kA.localeCompare(kB);
+        } else if (dA && !dB) {
+          return -1;
+        } else if (!dA && dB) {
+          return 1;
+        }
+        return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+      });
+    }
+
+    function deduplicatePlannedEntries(entries, getExtFn) {
+      const seen = new Set();
+      return entries.map((entry) => {
+        const ext = getExtFn(entry);
+        const baseName = entry.rawName.endsWith(ext)
+          ? entry.rawName.slice(0, entry.rawName.length - ext.length)
+          : entry.rawName;
+        const lowerBase = baseName.toLowerCase();
+        const lowerExt = ext.toLowerCase();
+        const initialKey = `${lowerBase}${lowerExt}`;
+
+        if (!seen.has(initialKey)) {
+          seen.add(initialKey);
+          return { ...entry, outputName: `${baseName}${ext}`, isDuplicate: false };
+        }
+
+        let dupIdx = 1;
+        let candidate = `${baseName}_dup${dupIdx}${ext}`;
+        while (seen.has(candidate.toLowerCase())) {
+          dupIdx += 1;
+          candidate = `${baseName}_dup${dupIdx}${ext}`;
+        }
+        seen.add(candidate.toLowerCase());
+        return { ...entry, outputName: candidate, isDuplicate: true };
+      });
+    }
+
+    function computePlannedNames() {
+      const code = codeInput.value.trim() || "CODE";
+      const total = Math.max(selectedItems.length, 1);
+
+      const rawEntries = selectedItems.map((item, idx) => {
+        const resolvedDate = item.manualDate || item.exifDate;
+        const outExt = getPlannedExtension(item);
+        const numValue = appSettings.startNumber + idx;
+        const base = buildFormattedBaseName({
+          code,
+          resolvedDate,
+          numValue,
+          totalCount: total,
+          cfg: appSettings,
+        });
+        const rawName = `${base}${outExt}`;
+        return {
+          item,
+          resolvedDate,
+          outExt,
+          rawName,
+        };
+      });
+
+      return deduplicatePlannedEntries(rawEntries, (e) => e.outExt);
+    }
+
+    function updatePreview() {
+      const code = codeInput.value.trim() || "CODE";
+      const total = Math.max(selectedItems.length, 1);
+      const firstDate =
+        selectedItems.length > 0
+          ? (selectedItems[0].manualDate || selectedItems[0].exifDate || null)
+          : "27112026";
+      const baseExt = selectedItems.length > 0 && selectedItems[0].ext ? selectedItems[0].ext : ".jpg";
+      const ext =
+        appSettings.outputFormat && appSettings.outputFormat !== "original"
+          ? mimeToExtension(appSettings.outputFormat, baseExt)
+          : baseExt;
+      const sampleBase = buildFormattedBaseName({
+        code,
+        resolvedDate: firstDate,
+        numValue: appSettings.startNumber,
+        totalCount: total,
+        cfg: appSettings,
+      });
+      previewValue.textContent = `${sampleBase}${ext}`;
+
+      const planned = computePlannedNames();
+      planned.forEach(({ item, resolvedDate, outputName, isDuplicate }) => {
+        const row = fileListbox.querySelector(`.file-item[data-id="${item.id}"]`);
+        if (!row) return;
+        const badge = row.querySelector(".date-badge");
+        const outEl = row.querySelector(".file-out-preview");
+        if (badge) {
+          if (resolvedDate) {
+            badge.textContent = resolvedDate;
+            badge.className = "date-badge has-date";
+            row.classList.remove("missing-date");
+          } else {
+            badge.textContent = tr("missing_date_badge");
+            badge.className = "date-badge no-date";
+            row.classList.add("missing-date");
+          }
+        }
+        if (outEl) {
+          outEl.textContent = outputName;
+          outEl.className = "file-out-preview" + (isDuplicate ? " collision" : "");
+          outEl.title = isDuplicate ? `${outputName} — ${tr("duplicate_name_tooltip")}` : outputName;
+        }
+      });
+    }
+
+    async function nudgeSelectedItems(direction) {
+      if (isBusy || selectedItems.length < 2 || selectedIds.size === 0) return;
+      if (direction !== -1 && direction !== 1) return;
+
+      const indices = selectedItems
+        .map((it, idx) => (selectedIds.has(it.id) ? idx : -1))
+        .filter((idx) => idx >= 0);
+
+      if (indices.length === 0) return;
+      if (direction === -1 && indices[0] === 0) return;
+      if (direction === 1 && indices[indices.length - 1] === selectedItems.length - 1) return;
+
+      if (direction === -1) {
+        for (let i = 0; i < indices.length; i++) {
+          const idx = indices[i];
+          const temp = selectedItems[idx - 1];
+          selectedItems[idx - 1] = selectedItems[idx];
+          selectedItems[idx] = temp;
+        }
+      } else {
+        for (let i = indices.length - 1; i >= 0; i--) {
+          const idx = indices[i];
+          const temp = selectedItems[idx + 1];
+          selectedItems[idx + 1] = selectedItems[idx];
+          selectedItems[idx] = temp;
+        }
+      }
+
+      manualOrderActive = true;
+      refreshFileList();
+
+      const anchorId = direction === -1 ? selectedItems[indices[0] - 1]?.id : selectedItems[indices[indices.length - 1] + 1]?.id;
+      if (anchorId) {
+        const rowEl = fileListbox.querySelector(`.file-item[data-id="${anchorId}"]`);
+        if (rowEl && typeof rowEl.scrollIntoView === "function") {
+          rowEl.scrollIntoView({ block: "nearest" });
+        }
+      }
+    }
+
+    async function addFilesToSelection(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const existingKeys = new Set(
+        selectedItems.map((it) => `${it.name}|${it.file.size}|${it.file.lastModified}`)
+      );
+
+      const newlyAdded = [];
+      for (const file of fileList) {
+        if (!isSupportedImageFile(file)) continue;
+        const key = `${file.name}|${file.size}|${file.lastModified}`;
+        if (!existingKeys.has(key)) {
+          existingKeys.add(key);
+          const dotIdx = file.name.lastIndexOf(".");
+          const ext = dotIdx >= 0 ? file.name.slice(dotIdx).toLowerCase() : "";
+          const previewSupported = canBrowserRenderImage(file, ext);
+          const item = {
+            id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
+            file,
+            name: file.name,
+            ext,
+            previewSupported,
+            objectUrl: previewSupported ? URL.createObjectURL(file) : null,
+            naturalWidth: null,
+            naturalHeight: null,
+            exifDate: null,
+            exifDateSource: null,
+            manualDate: null,
+            outputSize: file.size,
+            compressed: false,
+          };
+          selectedItems.push(item);
+          newlyAdded.push(item);
+        }
+      }
+
+      if (newlyAdded.length === 0) return;
+
+      refreshFileList();
+
+      for (const item of newlyAdded) {
+        const exifInfo = await getExifDateInfo(item.file);
+        item.exifDate = exifInfo.date;
+        item.exifDateSource = exifInfo.source;
+        await probeImageDimensions(item);
+      }
+
+      if (appSettings.autoSortChrono && !manualOrderActive) {
+        sortItemsChronologically();
+      }
+      refreshFileList();
+    }
+
+    function clearDragIndicators() {
+      fileListbox.querySelectorAll(".reorder-target-top, .reorder-target-bottom").forEach((el) => {
+        el.classList.remove("reorder-target-top", "reorder-target-bottom");
+      });
+    }
+
+    function getMissingDateCount() {
+      return selectedItems.filter((it) => !(it.manualDate || it.exifDate)).length;
+    }
+
+    function updateMissingDateControls() {
+      const missingCount = getMissingDateCount();
+      if (missingCount === 0 && missingOnlyFilter) {
+        missingOnlyFilter = false;
+      }
+
+      if (missingCount > 0) {
+        filterMissingBtn.style.display = "inline-block";
+        nextMissingBtn.style.display = "inline-block";
+        filterMissingBtn.textContent = tr("filter_missing_btn").replace("{count}", missingCount);
+        nextMissingBtn.textContent = tr("next_missing_btn").replace("{count}", missingCount);
+        filterMissingBtn.classList.toggle("active-filter", missingOnlyFilter);
+      } else {
+        filterMissingBtn.style.display = "none";
+        nextMissingBtn.style.display = "none";
+        filterMissingBtn.classList.remove("active-filter");
+      }
+    }
+
+    function refreshFileList() {
+      hideHoverPreview();
+      fileListbox.innerHTML = "";
+      sortChronoBtn.style.display = manualOrderActive && selectedItems.length > 1 ? "inline-block" : "none";
+      updateMissingDateControls();
+
+      if (selectedItems.length === 0) {
+        const dropHint = document.createElement("div");
+        dropHint.className = "empty-drop-hint";
+        dropHint.textContent = tr("drop_hint");
+        fileListbox.appendChild(dropHint);
+      } else {
+        const planned = computePlannedNames();
+        const maxBytes = getMaxBytesFromSettings();
+
+        planned.forEach(({ item, resolvedDate, outputName, isDuplicate }, idx) => {
+          if (missingOnlyFilter && resolvedDate) return;
+
+          const row = document.createElement("div");
+          row.className =
+            "file-item" +
+            (selectedIds.has(item.id) ? " selected" : "") +
+            (!resolvedDate ? " missing-date" : "");
+          row.dataset.id = item.id;
+          row.draggable = !isBusy;
+          row.setAttribute("role", "option");
+          row.setAttribute("aria-selected", selectedIds.has(item.id) ? "true" : "false");
+
+          const grip = document.createElement("span");
+          grip.className = "drag-grip";
+          grip.textContent = "⋮⋮";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "file-orig-name";
+          nameSpan.textContent = item.name;
+          nameSpan.title = item.name;
+
+          const currentBytes = typeof item.outputSize === "number" ? item.outputSize : item.file.size;
+          const isOversize = appSettings.compressEnabled && currentBytes > maxBytes;
+          const sizeBadge = document.createElement("span");
+          sizeBadge.className =
+            "size-badge" +
+            (isOversize ? " oversize" : item.compressed ? " compressed" : "");
+          sizeBadge.textContent = formatFileSize(currentBytes);
+          sizeBadge.title =
+            isOversize
+              ? `${formatFileSize(item.file.size)} (> ${appSettings.maxSizeMb} MB)`
+              : item.compressed
+              ? `${formatFileSize(item.file.size)} → ${formatFileSize(currentBytes)}`
+              : formatFileSize(item.file.size);
+
+          const badge = document.createElement("span");
+          badge.title = tr("edit_date_badge_tooltip");
+          if (resolvedDate) {
+            badge.className = "date-badge has-date";
+            badge.textContent = resolvedDate;
+          } else {
+            badge.className = "date-badge no-date";
+            badge.textContent = tr("missing_date_badge");
+          }
+
+          badge.addEventListener("click", async (e) => {
+            e.stopPropagation();
+            if (isBusy) return;
+            hideHoverPreview();
+
+            if (selectedIds.size > 1 && selectedIds.has(item.id)) {
+              await openBulkDateModalForSelected();
+              return;
+            }
+
+            const { date: editedDate, applyAll } = await askManualDate(item.name, {
+              heading: tr("edit_date_heading"),
+              initialValue: item.manualDate || item.exifDate || "",
+              showApplyAll: true,
+            });
+            if (!editedDate) return;
+            item.manualDate = editedDate;
+            if (applyAll) {
+              for (const other of selectedItems) {
+                if (!other.manualDate && !other.exifDate) {
+                  other.manualDate = editedDate;
+                }
+              }
+            }
+            if (appSettings.autoSortChrono && !manualOrderActive) {
+              sortItemsChronologically();
+            }
+            refreshFileList();
+          });
+
+          const outSpan = document.createElement("span");
+          outSpan.className = "file-out-preview" + (isDuplicate ? " collision" : "");
+          outSpan.textContent = outputName;
+          outSpan.title = isDuplicate ? `${outputName} — ${tr("duplicate_name_tooltip")}` : outputName;
+
+          row.appendChild(grip);
+          row.appendChild(nameSpan);
+          row.appendChild(sizeBadge);
+          row.appendChild(badge);
+          row.appendChild(outSpan);
+
+          row.addEventListener("click", (e) => {
+            if (e.shiftKey && lastClickedIndex !== null) {
+              const start = Math.min(lastClickedIndex, idx);
+              const end = Math.max(lastClickedIndex, idx);
+              if (!e.ctrlKey && !e.metaKey) selectedIds.clear();
+              for (let i = start; i <= end; i++) {
+                selectedIds.add(selectedItems[i].id);
+              }
+            } else if (e.ctrlKey || e.metaKey) {
+              if (selectedIds.has(item.id)) selectedIds.delete(item.id);
+              else selectedIds.add(item.id);
+              lastClickedIndex = idx;
+            } else {
+              selectedIds.clear();
+              selectedIds.add(item.id);
+              lastClickedIndex = idx;
+            }
+            refreshFileList();
+          });
+
+          row.addEventListener("mousemove", (e) => {
+            if (!draggedRowId) {
+              showHoverPreview(item, e.clientX, e.clientY);
+            }
+          });
+          row.addEventListener("mouseleave", hideHoverPreview);
+
+          row.addEventListener("dragstart", (e) => {
+            if (isBusy) {
+              e.preventDefault();
+              return;
+            }
+            hideHoverPreview();
+            draggedRowId = item.id;
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", item.id);
+          });
+
+          row.addEventListener("dragover", (e) => {
+            if (!draggedRowId || draggedRowId === item.id) return;
+            e.preventDefault();
+            e.stopPropagation();
+            e.dataTransfer.dropEffect = "move";
+            clearDragIndicators();
+            const rect = row.getBoundingClientRect();
+            const before = e.clientY < rect.top + rect.height / 2;
+            row.classList.add(before ? "reorder-target-top" : "reorder-target-bottom");
+          });
+
+          row.addEventListener("drop", (e) => {
+            if (!draggedRowId) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const rect = row.getBoundingClientRect();
+            const insertBefore = e.clientY < rect.top + rect.height / 2;
+            clearDragIndicators();
+
+            const fromIdx = selectedItems.findIndex((x) => x.id === draggedRowId);
+            const targetIdx = selectedItems.findIndex((x) => x.id === item.id);
+            draggedRowId = null;
+
+            if (fromIdx < 0 || targetIdx < 0 || fromIdx === targetIdx) return;
+            const [moved] = selectedItems.splice(fromIdx, 1);
+            let destIdx = selectedItems.findIndex((x) => x.id === item.id);
+            if (!insertBefore) destIdx += 1;
+            selectedItems.splice(destIdx, 0, moved);
+
+            manualOrderActive = true;
+            refreshFileList();
+          });
+
+          row.addEventListener("dragend", () => {
+            draggedRowId = null;
+            clearDragIndicators();
+          });
+
+          fileListbox.appendChild(row);
+        });
+      }
+
+      const count = selectedItems.length;
+      if (count === 0) {
+        countBadge.textContent = tr("zero_files");
+      } else {
+        const totalBytes = selectedItems.reduce(
+          (sum, it) => sum + (typeof it.outputSize === "number" ? it.outputSize : it.file.size),
+          0
+        );
+        const folders = new Set(
+          selectedItems.map((it) => {
+            const rel = it.file.webkitRelativePath || "";
+            const parts = rel.split("/");
+            return parts.length > 1 ? parts[parts.length - 2] : "Browser Upload";
+          })
+        );
+        const folderLabel =
+          folders.size === 1
+            ? folders.values().next().value
+            : `${folders.size} ${tr("folders_label")}`;
+        const word = count === 1 ? tr("file_singular") : tr("file_plural");
+        countBadge.textContent = `${count} ${word} (${formatFileSize(totalBytes)})  •  ${tr("folder_label")}: ${folderLabel}`;
+      }
+
+      updatePreview();
+    }
+
+    sortChronoBtn.addEventListener("click", () => {
+      manualOrderActive = false;
+      sortItemsChronologically();
+      refreshFileList();
+    });
+
+    filterMissingBtn.addEventListener("click", () => {
+      if (isBusy || getMissingDateCount() === 0) return;
+      missingOnlyFilter = !missingOnlyFilter;
+      refreshFileList();
+    });
+
+    nextMissingBtn.addEventListener("click", () => {
+      if (isBusy || selectedItems.length === 0) return;
+      const missingIndices = [];
+      for (let i = 0; i < selectedItems.length; i++) {
+        const it = selectedItems[i];
+        if (!(it.manualDate || it.exifDate)) {
+          missingIndices.push(i);
+        }
+      }
+      if (missingIndices.length === 0) return;
+
+      let chosenIdx = missingIndices.find((idx) => idx >= nextMissingCursor);
+      if (chosenIdx === undefined) {
+        chosenIdx = missingIndices[0];
+      }
+      nextMissingCursor = chosenIdx + 1;
+
+      const targetItem = selectedItems[chosenIdx];
+      selectedIds.clear();
+      selectedIds.add(targetItem.id);
+      lastClickedIndex = chosenIdx;
+      refreshFileList();
+
+      const rowEl = fileListbox.querySelector(`.file-item[data-id="${targetItem.id}"]`);
+      if (rowEl && typeof rowEl.scrollIntoView === "function") {
+        rowEl.scrollIntoView({ block: "center" });
+      }
+    });
+
+    // External File Drag-and-Drop on Listbox
+    fileListbox.addEventListener("dragenter", (e) => {
+      if (draggedRowId) return;
+      e.preventDefault();
+      fileListbox.classList.add("drag-over");
+    });
+
+    fileListbox.addEventListener("dragover", (e) => {
+      if (draggedRowId) return;
+      e.preventDefault();
+      if (e.dataTransfer) {
+        e.dataTransfer.dropEffect = "copy";
+      }
+      fileListbox.classList.add("drag-over");
+    });
+
+    fileListbox.addEventListener("dragleave", (e) => {
+      if (!fileListbox.contains(e.relatedTarget)) {
+        fileListbox.classList.remove("drag-over");
+      }
+    });
+
+    fileListbox.addEventListener("drop", (e) => {
+      if (draggedRowId) return;
+      e.preventDefault();
+      fileListbox.classList.remove("drag-over");
+      if (e.dataTransfer && e.dataTransfer.files) {
+        addFilesToSelection(e.dataTransfer.files);
+      }
+    });
+
+    selectBtn.addEventListener("click", () => {
+      fileInput.value = "";
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", () => {
+      addFilesToSelection(fileInput.files);
+    });
+
+    function removeSelectedImages() {
+      if (selectedIds.size === 0 || isBusy) return;
+      selectedItems = selectedItems.filter((it) => {
+        if (selectedIds.has(it.id)) {
+          if (it.objectUrl) URL.revokeObjectURL(it.objectUrl);
+          return false;
+        }
+        return true;
+      });
+      selectedIds.clear();
+      lastClickedIndex = null;
+      if (selectedItems.length <= 1) {
+        manualOrderActive = false;
+      }
+      refreshFileList();
+    }
+
+    removeBtn.addEventListener("click", removeSelectedImages);
+
+    function selectAllImages() {
+      if (selectedItems.length === 0 || isBusy) return;
+      selectedIds = new Set(selectedItems.map((it) => it.id));
+      lastClickedIndex = selectedItems.length - 1;
+      refreshFileList();
+    }
+
+    fileListbox.addEventListener("keydown", async (e) => {
+      if (modalBackdrop.classList.contains("open") || isBusy) return;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        selectAllImages();
+        return;
+      }
+
+      if (e.key === "Delete" || e.key === "Backspace") {
+        e.preventDefault();
+        removeSelectedImages();
+        return;
+      }
+
+      if ((e.altKey || e.shiftKey) && e.key === "ArrowUp") {
+        e.preventDefault();
+        await nudgeSelectedItems(-1);
+        return;
+      }
+
+      if ((e.altKey || e.shiftKey) && e.key === "ArrowDown") {
+        e.preventDefault();
+        await nudgeSelectedItems(1);
+        return;
+      }
+    });
+
+    document.addEventListener("keydown", async (e) => {
+      if (modalBackdrop.classList.contains("open") || isBusy) return;
+      const target = e.target;
+      const inTextField =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement;
+      if (inTextField) return;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+        if (selectedItems.length > 0) {
+          e.preventDefault();
+          selectAllImages();
+        }
+        return;
+      }
+
+      if (e.altKey && e.key === "ArrowUp") {
+        e.preventDefault();
+        await nudgeSelectedItems(-1);
+        return;
+      }
+
+      if (e.altKey && e.key === "ArrowDown") {
+        e.preventDefault();
+        await nudgeSelectedItems(1);
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      if (isBusy) return;
+      selectedItems.forEach((it) => {
+        if (it.objectUrl) URL.revokeObjectURL(it.objectUrl);
+      });
+      selectedItems = [];
+      selectedIds.clear();
+      lastClickedIndex = null;
+      manualOrderActive = false;
+      missingOnlyFilter = false;
+      nextMissingCursor = 0;
+      refreshFileList();
+    });
+
+    codeInput.addEventListener("input", updatePreview);
+
+    // --- Progress & Controls State ---
+    function setBusyState(busy, text = "", percent = 0) {
+      isBusy = busy;
+      selectBtn.disabled = busy;
+      removeBtn.disabled = busy;
+      clearBtn.disabled = busy;
+      sortChronoBtn.disabled = busy;
+      filterMissingBtn.disabled = busy;
+      nextMissingBtn.disabled = busy;
+      renameBtn.disabled = busy;
+      codeInput.disabled = busy;
+      settingsBtn.disabled = busy;
+      langBtn.disabled = busy;
+
+      if (busy) {
+        progressWrap.classList.add("active");
+        progressLabel.textContent = text;
+        progressFill.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+      } else {
+        progressWrap.classList.remove("active");
+        progressFill.style.width = "0%";
+      }
+    }
+
+    function updateProgress(text, percent) {
+      progressLabel.textContent = text;
+      progressFill.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+    }
+
+    // --- Download Helpers ---
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function downloadRenamedBatch(userCode, renamedPairs) {
+      if (appSettings.bundleZip && window.JSZip && renamedPairs.length > 1) {
+        updateProgress(tr("progress_zipping").replace("{percent}", 0), 5);
+        const zip = new window.JSZip();
+        for (const pair of renamedPairs) {
+          zip.file(pair.newName, pair.blob, {
+            date: pair.fileDate ? new Date(pair.fileDate) : new Date(),
+          });
+        }
+        const zipBlob = await zip.generateAsync({ type: "blob" }, (metadata) => {
+          const pct = Math.round(metadata.percent || 0);
+          updateProgress(tr("progress_zipping").replace("{percent}", pct), pct);
+        });
+        updateProgress(tr("progress_downloading"), 100);
+        triggerBlobDownload(zipBlob, buildZipArchiveFilename(userCode, renamedPairs));
+      } else {
+        updateProgress(tr("progress_downloading"), 100);
+        for (let i = 0; i < renamedPairs.length; i++) {
+          const pair = renamedPairs[i];
+          triggerBlobDownload(pair.blob, pair.newName);
+          if (i < renamedPairs.length - 1) {
+            await new Promise((r) => setTimeout(r, 180));
+          }
+        }
+      }
+    }
+
+    function buildDateFromDdmmyyyy(ddmmyyyy) {
+      if (!ddmmyyyy || !/^\d{8}$/.test(ddmmyyyy)) return null;
+      const day = Number(ddmmyyyy.slice(0, 2));
+      const month = Number(ddmmyyyy.slice(2, 4));
+      const year = Number(ddmmyyyy.slice(4, 8));
+      if (!isValidCalendarDate(day, month, year)) return null;
+      return new Date(year, month - 1, day, 12, 0, 0);
+    }
+
+    // --- Rename Workflow ---
+    renameBtn.addEventListener("click", async () => {
+      hideHoverPreview();
+      if (isBusy) return;
+
+      const userCode = codeInput.value.trim();
+
+      if (selectedItems.length === 0) {
+        await showAlertModal(tr("err_no_img_title"), tr("err_no_img_msg"));
+        return;
+      }
+      if (!userCode) {
+        await showAlertModal(tr("err_no_code_title"), tr("err_no_code_msg"));
+        return;
+      }
+
+      setBusyState(
+        true,
+        tr("progress_preparing").replace("{done}", 0).replace("{total}", selectedItems.length),
+        5
+      );
+
+      try {
+        const datedImages = [];
+        let fallbackDateForAll = null;
+
+        for (let i = 0; i < selectedItems.length; i++) {
+          const item = selectedItems[i];
+          updateProgress(
+            tr("progress_preparing")
+              .replace("{done}", i)
+              .replace("{total}", selectedItems.length),
+            Math.round(((i + 1) / selectedItems.length) * 65)
+          );
+
+          if (!item.exifDate) {
+            const exifInfo = await getExifDateInfo(item.file);
+            item.exifDate = exifInfo.date;
+            item.exifDateSource = exifInfo.source;
+          }
+
+          let dateStr = item.manualDate || item.exifDate;
+          if (!dateStr) {
+            if (fallbackDateForAll) {
+              dateStr = fallbackDateForAll;
+              item.manualDate = fallbackDateForAll;
+            } else {
+              const { date: manualDate, applyAll } = await askManualDate(item.name);
+              if (!manualDate) {
+                setBusyState(false);
+                refreshFileList();
+                await showAlertModal(tr("cancelled_title"), tr("cancelled_msg"));
+                return;
+              }
+              dateStr = manualDate;
+              item.manualDate = manualDate;
+              if (applyAll) {
+                fallbackDateForAll = manualDate;
+              }
+            }
+          }
+
+          const processedResult = await processImageForExport(item, dateStr);
+          item.outputSize = processedResult.size;
+          item.compressed = processedResult.compressed;
+
+          datedImages.push({
+            dateStr,
+            item,
+            blob: processedResult.blob,
+            ext: processedResult.ext,
+          });
+        }
+
+        if (!manualOrderActive) {
+          datedImages.sort((a, b) => {
+            const kA = toIsoSortKey(a.dateStr);
+            const kB = toIsoSortKey(b.dateStr);
+            if (kA !== kB) return kA.localeCompare(kB);
+            return a.item.name.toLowerCase().localeCompare(b.item.name.toLowerCase());
+          });
+        }
+
+        const total = datedImages.length;
+        const rawBatchEntries = datedImages.map(({ dateStr, blob, ext }, idx) => {
+          const numValue = appSettings.startNumber + idx;
+          const base = buildFormattedBaseName({
+            code: userCode,
+            resolvedDate: dateStr,
+            numValue,
+            totalCount: total,
+            cfg: appSettings,
+          });
+          return {
+            dateStr,
+            blob,
+            ext,
+            rawName: `${base}${ext}`,
+          };
+        });
+
+        const uniqueBatch = deduplicatePlannedEntries(rawBatchEntries, (e) => e.ext);
+        const renamedPairs = uniqueBatch.map(({ dateStr, blob, outputName }) => ({
+          blob,
+          newName: outputName,
+          rawDateStr: dateStr,
+          fileDate: buildDateFromDdmmyyyy(dateStr),
+        }));
+
+        await downloadRenamedBatch(userCode, renamedPairs);
+
+        const exampleName = renamedPairs[0].newName;
+        setBusyState(false);
+
+        selectedItems.forEach((it) => {
+          if (it.objectUrl) URL.revokeObjectURL(it.objectUrl);
+        });
+        selectedItems = [];
+        selectedIds.clear();
+        lastClickedIndex = null;
+        manualOrderActive = false;
+        missingOnlyFilter = false;
+        nextMissingCursor = 0;
+        refreshFileList();
+
+        const word = total === 1 ? tr("file_singular") : tr("file_plural");
+        await showAlertModal(
+          tr("done_title"),
+          tr("done_msg").replace("{total}", total).replace("{word}", word).replace("{example_name}", exampleName)
+        );
+      } catch (err) {
+        setBusyState(false);
+        refreshFileList();
+        await showAlertModal("Error", String(err && err.message ? err.message : err));
+      }
+    });
+
+    // --- Language Toggle ---
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.title = tr("window_title");
+      headerTitle.textContent = tr("header_title");
+      headerTagline.textContent = tr("header_tagline");
+      settingsBtn.setAttribute("aria-label", tr("settings_tooltip"));
+      langBtn.textContent = tr("lang_btn");
+      sec1Title.textContent = tr("sec1");
+      selectBtn.textContent = tr("select_btn");
+      removeBtn.textContent = tr("remove_btn");
+      clearBtn.textContent = tr("clear_btn");
+      sortChronoBtn.textContent = tr("sort_chrono_btn");
+      const statusSuffix = appSettings.compressEnabled
+        ? tr("hover_hint_compress").replace("{maxMb}", appSettings.maxSizeMb)
+        : tr("hover_hint_no_compress");
+      hoverHint.textContent = `${tr("hover_hint")}${statusSuffix}`;
+      sec2Title.textContent = tr("sec2");
+      codePrompt.textContent = tr("code_prompt");
+      previewLabel.textContent = tr("preview_label");
+      renameBtn.textContent = tr("rename_btn");
+      copyrightText.textContent = tr("copyright");
+      if (!appSettings.showHoverPreview) {
+        hideHoverPreview();
+      }
+      refreshFileList();
+    }
+
+    settingsBtn.addEventListener("click", openSettingsModal);
+
+    langBtn.addEventListener("click", () => {
+      currentLang = currentLang === "el" ? "en" : "el";
+      saveLanguage(currentLang);
+      applyLanguage();
+    });
+
+    applyLanguage();
+  </script>
+</body>
+</html>
