@@ -448,15 +448,37 @@
     }
 
     /* Section 02 */
+    .inputs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-group-code {
+      flex: 1 1 240px;
+      max-width: 380px;
+    }
+
+    .input-group-start {
+      width: 170px;
+    }
+
     .code-prompt {
-      margin: 6px 0 8px;
+      margin: 0;
       font-size: 0.88rem;
       color: var(--nlg-muted);
     }
 
     .code-input {
       width: 100%;
-      max-width: 380px;
       padding: 7px 10px;
       font-size: 0.96rem;
       font-family: var(--font-mono);
@@ -861,7 +883,7 @@
       <button type="button" class="btn-settings" id="settingsBtn" data-tooltip="settings_tooltip" aria-label="Ρυθμίσεις / Settings">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
       </button>
       <button type="button" class="btn-lang" id="langBtn" data-tooltip="lang_tooltip">English</button>
@@ -900,8 +922,16 @@
     <!-- Section 02 -->
     <section class="card">
       <h2 class="section-title" id="sec2Title" data-tooltip="sec2_tooltip">02.  ΚΩΔΙΚΟΣ ΤΑΞΙΝΟΜΗΣΗΣ &amp; ΜΟΡΦΗ</h2>
-      <p class="code-prompt" id="codePrompt">Εισαγάγετε τον κωδικό αντικειμένου (π.χ. EBE01):</p>
-      <input type="text" class="code-input" id="codeInput" autocomplete="off" />
+      <div class="inputs-row">
+        <div class="input-group input-group-code">
+          <label class="code-prompt" id="codePrompt" for="codeInput">Εισαγάγετε τον κωδικό αντικειμένου (π.χ. EBE01):</label>
+          <input type="text" class="code-input" id="codeInput" autocomplete="off" />
+        </div>
+        <div class="input-group input-group-start">
+          <label class="code-prompt" id="startNumPrompt" for="startNumInput" data-tooltip="start_num_tooltip">Έναρξη αρίθμησης από:</label>
+          <input type="number" class="code-input" id="startNumInput" min="0" step="1" value="1" />
+        </div>
+      </div>
 
       <div class="preview-box">
         <span class="preview-label" id="previewLabel">Προεπισκόπηση Μορφής Εξόδου:</span>
@@ -990,12 +1020,6 @@
       "YYYY_MM_DD",
     ]);
 
-    // compressionMode: "dimensions" (quality-only first, scale fallback) | "size" (quality + scale stepping)
-    // outputFormat: "original" | "image/jpeg" | "image/webp" | "image/png"
-    // nameOrder: array of tokens from ["code", "date", "numbering"] (default: ["code", "date", "numbering"])
-    // dateFormat: any option in DATE_FORMAT_OPTIONS (default: "DDMMYY")
-    // separator: "_" | "-" | "." | ""
-    // numberingStyle: "auto_pad" | "pad_2" | "pad_3" | "pad_4" | "raw"
     const DEFAULT_SETTINGS = Object.freeze({
       compressEnabled: true,
       maxSizeMb: 3.9,
@@ -1121,6 +1145,8 @@
         sec2_tooltip:
           "Prefix code is a placeholder until you type one; files are sorted chronologically by DATE TAKEN EXIF metadata (or manual order when reordered) using the configured name layout",
         code_prompt: "Enter the collection or task prefix code (e.g. EBE01):",
+        start_num_prompt: "Start numbering at:",
+        start_num_tooltip: "Choose the starting number (e.g. 1 or 10); subsequent files continue sequentially",
         preview_label: "Output Pattern Preview:",
         copyright: "PhotoSyntaxis · Andromachi Georgiou © 2026 · MIT License",
         rename_btn: "Rename Selected Images  →",
@@ -1245,6 +1271,8 @@
         sec2_tooltip:
           "Το CODE είναι προσωρινό υπόδειγμα έως ότου πληκτρολογήσετε κωδικό· τα αρχεία ταξινομούνται χρονολογικά με ημερομηνία από τα DATE TAKEN EXIF μεταδεδομένα της/ων εικόνας/ων (ή με χειροκίνητη σειρά) με βάση τη ρυθμισμένη διάταξη",
         code_prompt: "Εισαγάγετε τον κωδικό αντικειμένου (π.χ. EBE01):",
+        start_num_prompt: "Έναρξη αρίθμησης από:",
+        start_num_tooltip: "Επιλέξτε τον αριθμό εκκίνησης (π.χ. 1 ή 10)· τα επόμενα αρχεία συνεχίζουν διαδοχικά",
         preview_label: "Προεπισκόπηση Μορφής Εξόδου:",
         copyright: "PhotoSyntaxis · Andromachi Georgiou © 2026 · MIT License",
         rename_btn: "Μετονομασία Επιλεγμένων Εικόνων  →",
@@ -1411,7 +1439,6 @@
 
     let currentLang = getSavedLanguage();
     let appSettings = loadSettings();
-    // Each item: { id, file, name, ext, objectUrl, previewSupported, naturalWidth, naturalHeight, exifDate, exifDateSource, manualDate, outputSize, compressed }
     let selectedItems = [];
     let selectedIds = new Set();
     let lastClickedIndex = null;
@@ -1442,6 +1469,8 @@
     const sec2Title = document.getElementById("sec2Title");
     const codePrompt = document.getElementById("codePrompt");
     const codeInput = document.getElementById("codeInput");
+    const startNumPrompt = document.getElementById("startNumPrompt");
+    const startNumInput = document.getElementById("startNumInput");
     const previewLabel = document.getElementById("previewLabel");
     const previewValue = document.getElementById("previewValue");
     const progressWrap = document.getElementById("progressWrap");
@@ -1459,6 +1488,10 @@
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalCard = document.getElementById("modalCard");
     const modalBody = document.getElementById("modalBody");
+
+    function syncStartNumberInputs() {
+      startNumInput.value = String(appSettings.startNumber);
+    }
 
     // --- File Size Formatting ---
     function formatFileSize(bytes) {
@@ -1485,7 +1518,7 @@
         let offset = 2;
         while (offset + 4 <= view.byteLength) {
           const marker = view.getUint16(offset, false);
-          if (marker === 0xffda || marker === 0xffd9) break; // SOS or EOI
+          if (marker === 0xffda || marker === 0xffd9) break;
           if ((marker & 0xff00) !== 0xff00) break;
           const segLen = view.getUint16(offset + 2, false);
           if (segLen < 2 || offset + 2 + segLen > view.byteLength) break;
@@ -2026,11 +2059,6 @@
       return { date: null, source: null };
     }
 
-    async function getExifDate(file) {
-      const info = await getExifDateInfo(file);
-      return info.date;
-    }
-
     function scanIfdForDate(view, tiffStart, ifdStart, little) {
       if (ifdStart + 2 > view.byteLength) return null;
       const count = view.getUint16(ifdStart, little);
@@ -2469,7 +2497,7 @@
       const outputFormatSelect = document.getElementById("optOutputFormat");
       const zipNamePatternInput = document.getElementById("optZipNamePattern");
       const autoSortCb = document.getElementById("optAutoSortChrono");
-      const startNumInput = document.getElementById("optStartNumber");
+      const optStartNumInput = document.getElementById("optStartNumber");
       const padWidthInput = document.getElementById("optMinPadWidth");
       const bundleZipCb = document.getElementById("optBundleZip");
       const hoverPreviewCb = document.getElementById("optShowHoverPreview");
@@ -2536,8 +2564,8 @@
       };
 
       const updateAdvPreview = () => {
-        const startNum = Number.isInteger(Number(startNumInput.value)) && Number(startNumInput.value) >= 0
-          ? Number(startNumInput.value)
+        const startNum = Number.isInteger(Number(optStartNumInput.value)) && Number(optStartNumInput.value) >= 0
+          ? Number(optStartNumInput.value)
           : DEFAULT_SETTINGS.startNumber;
         const padW = Number.isInteger(Number(padWidthInput.value)) && Number(padWidthInput.value) >= 1 && Number(padWidthInput.value) <= 8
           ? Number(padWidthInput.value)
@@ -2579,7 +2607,7 @@
       dateFormatSelect.addEventListener("change", updateAdvPreview);
       numberingStyleSelect.addEventListener("change", updateAdvPreview);
       outputFormatSelect.addEventListener("change", updateAdvPreview);
-      startNumInput.addEventListener("input", updateAdvPreview);
+      optStartNumInput.addEventListener("input", updateAdvPreview);
       padWidthInput.addEventListener("input", updateAdvPreview);
       updateAdvPreview();
 
@@ -2599,7 +2627,7 @@
         outputFormatSelect.value = DEFAULT_SETTINGS.outputFormat;
         zipNamePatternInput.value = DEFAULT_SETTINGS.zipNamePattern;
         autoSortCb.checked = DEFAULT_SETTINGS.autoSortChrono;
-        startNumInput.value = String(DEFAULT_SETTINGS.startNumber);
+        optStartNumInput.value = String(DEFAULT_SETTINGS.startNumber);
         padWidthInput.value = String(DEFAULT_SETTINGS.minPadWidth);
         bundleZipCb.checked = DEFAULT_SETTINGS.bundleZip;
         hoverPreviewCb.checked = DEFAULT_SETTINGS.showHoverPreview;
@@ -2618,7 +2646,7 @@
 
       saveBtn.addEventListener("click", async () => {
         const parsedMaxMb = Number(maxMbInput.value);
-        const parsedStartNum = Number(startNumInput.value);
+        const parsedStartNum = Number(optStartNumInput.value);
         const parsedPadWidth = Number(padWidthInput.value);
 
         if (
@@ -2651,6 +2679,7 @@
           numberingStyle: numberingStyleSelect.value,
         });
         saveSettings(appSettings);
+        syncStartNumberInputs();
 
         if (appSettings.autoSortChrono && !manualOrderActive && selectedItems.length > 1) {
           sortItemsChronologically();
@@ -3481,6 +3510,28 @@
 
     codeInput.addEventListener("input", updatePreview);
 
+    startNumInput.addEventListener("input", () => {
+      const rawVal = startNumInput.value.trim();
+      if (rawVal === "") return;
+      const parsed = Number(rawVal);
+      if (Number.isInteger(parsed) && parsed >= 0) {
+        appSettings = sanitizeSettings({ ...appSettings, startNumber: parsed });
+        saveSettings(appSettings);
+        updatePreview();
+      }
+    });
+
+    startNumInput.addEventListener("change", () => {
+      const parsed = Number(startNumInput.value);
+      const validNum = Number.isInteger(parsed) && parsed >= 0
+        ? parsed
+        : DEFAULT_SETTINGS.startNumber;
+      appSettings = sanitizeSettings({ ...appSettings, startNumber: validNum });
+      saveSettings(appSettings);
+      syncStartNumberInputs();
+      updatePreview();
+    });
+
     // --- Progress & Controls State ---
     function setBusyState(busy, text = "", percent = 0) {
       isBusy = busy;
@@ -3492,6 +3543,7 @@
       nextMissingBtn.disabled = busy;
       renameBtn.disabled = busy;
       codeInput.disabled = busy;
+      startNumInput.disabled = busy;
       settingsBtn.disabled = busy;
       langBtn.disabled = busy;
 
@@ -3572,6 +3624,16 @@
       if (!userCode) {
         await showAlertModal(tr("err_no_code_title"), tr("err_no_code_msg"));
         return;
+      }
+
+      const rawStartVal = Number(startNumInput.value);
+      const effectiveStartNumber = Number.isInteger(rawStartVal) && rawStartVal >= 0
+        ? rawStartVal
+        : appSettings.startNumber;
+      if (effectiveStartNumber !== appSettings.startNumber) {
+        appSettings = sanitizeSettings({ ...appSettings, startNumber: effectiveStartNumber });
+        saveSettings(appSettings);
+        syncStartNumberInputs();
       }
 
       setBusyState(
@@ -3714,9 +3776,11 @@
       hoverHint.textContent = `${tr("hover_hint")}${statusSuffix}`;
       sec2Title.textContent = tr("sec2");
       codePrompt.textContent = tr("code_prompt");
+      startNumPrompt.textContent = tr("start_num_prompt");
       previewLabel.textContent = tr("preview_label");
       renameBtn.textContent = tr("rename_btn");
       copyrightText.textContent = tr("copyright");
+      syncStartNumberInputs();
       if (!appSettings.showHoverPreview) {
         hideHoverPreview();
       }
