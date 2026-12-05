@@ -1001,21 +1001,8 @@
     </div>
   </div>
 
-  <!-- Offline-safe JSZip loader -->
-  <script>
-    (function loadOfflineSafeJsZip() {
-      const localScript = document.createElement("script");
-      localScript.src = "./jszip.min.js";
-      localScript.async = false;
-      localScript.onerror = () => {
-        const cdnScript = document.createElement("script");
-        cdnScript.src = "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
-        cdnScript.async = true;
-        document.head.appendChild(cdnScript);
-      };
-      document.head.appendChild(localScript);
-    })();
-  </script>
+  <!-- Local-only JSZip loader -->
+  <script src="./jszip.min.js"></script>
 
   <script>
     const LANG_STORAGE_KEY = "photo_syntaxis_lang_v1";
